@@ -1,76 +1,1670 @@
-![Node](https://img.shields.io/badge/node-22.12%2B-339933)
-![discord.js](https://img.shields.io/badge/discord.js-14.28.1-5865F2)
-![License](https://img.shields.io/badge/license-MIT-green)
-![Version](https://img.shields.io/badge/version-1.0.0-orange)
-![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen)
+# 📘 دایره‌المعارف کامل ساخت ربات دیسکورد با JavaScript
+## از مبتدی تا حرفه‌ای
+
+**discord.js 14.28.1** · Node.js 22.13+ · پروژه‌ی آموزشی: بات **Discy** در سرور **Nova City**
+
+- **جلد اول (فصل ۱ تا ۱۸):** دوره‌ی قدم‌به‌قدم با چالش و جواب
+- **جلد دوم (فصل ۱۹ تا ۴۷):** مرجع کامل
+
+## 📑 فهرست
+
+- فصل ۱: اولین خط، متغیر و نوع داده
+- فصل ۲: شرط و تابع
+- فصل ۳: Object، Array و حلقه
+- فصل ۴: async، await، خطا و ماژول
+- فصل ۵: آماده‌سازی
+- فصل ۶: ساخت پروژه
+- فصل ۷: بات آنلاین می‌شود
+- فصل ۸: دستور `/ping`
+- فصل ۹: هر دستور در یک فایل
+- فصل ۱۰: Embed (کارت زیبا)
+- فصل ۱۱: دکمه
+- فصل ۱۲: Modal (فرم)
+- فصل ۱۳: kick و timeout امن
+- فصل ۱۴: دیتابیس SQLite و سیستم warn
+- فصل ۱۵: رویدادها، XP و خوش‌آمدگویی
+- فصل ۱۶: Voice
+- فصل ۱۷: مثل حرفه‌ای‌ها
+- فصل ۱۸: روشن نگه داشتن ۲۴ ساعته
+- فصل ۱۹: معماری، نصب و ساختار پروژه
+- فصل ۲۰: Intentها و Partialها
+- فصل ۲۱: Client، Manager و Cache
+- فصل ۲۲: Application، Team و OAuth2
+- فصل ۲۳: Guild (سرور)
+- فصل ۲۴: User و GuildMember
+- فصل ۲۵: کانال‌ها
+- فصل ۲۶: Message، فایل، Reaction و Poll
+- فصل ۲۷: مرجع Embed
+- فصل ۲۸: کامپوننت‌ها (دکمه، منو، Modal، V2)
+- فصل ۲۹: Application Commandها
+- فصل ۳۰: Interaction
+- فصل ۳۱: Permission، Role، Timeout و Audit Log
+- فصل ۳۲: AutoMod
+- فصل ۳۳: Scheduled Events
+- فصل ۳۴: Sticker، Emoji و Integration
+- فصل ۳۵: Webhook
+- فصل ۳۶: Voice و صدا
+- فصل ۳۷: مرجع کامل رویدادها
+- فصل ۳۸: Partialها در عمل و پکت خام
+- فصل ۳۹: Status و Activity
+- فصل ۴۰: کارهای پس‌زمینه
+- فصل ۴۱: معماری Command و Event Handler
+- فصل ۴۲: مدیریت خطا
+- فصل ۴۳: Rate Limit، Sharding و Logging
+- فصل ۴۴: امنیت و بهترین روش‌ها
+- فصل ۴۵: عیب‌یابی، ۲۵ خطای رایج
+- فصل ۴۶: پروژه‌ی کامل دوم، «Studio Bot»
+- فصل ۴۷: چیت‌شیت
 
 ---
 
-# 📘 The Ultimate `discord.js` Encyclopedia & Cheat Sheet
+# 🎓 جلد اول: دوره‌ی آموزشی
 
-> **A complete reference for `discord.js` v14: the API, events, classes and features explained in plain English, with examples.**
-> *Written so that a beginner can read it once, practise the examples, and build a production-ready bot.*
+هر کد را خودت تایپ و اجرا کن. برای بخش صفر فقط Node.js لازم است (فصل ۵، بخش ۵.۲). فایل تمرین را `test.js` نام بگذار.
 
----
+# بخش صفر: زبان JavaScript
 
-## 📑 Table of Contents
+برای این بخش فقط Node.js لازم است (نصبش در فصل ۵، بخش ۵.۲ آمده؛ اول همان را انجام بده). یک پوشه‌ی `practice` بساز، فایل `test.js` داخلش بگذار و با `node test.js` اجرا کن.
 
-**Part I — Foundations**<br>
-1. [Introduction, Installation & Project Setup](#1-introduction-installation--project-setup)<br>
-2. [Intents & Partials — The Complete Matrix](#2-intents--partials--the-complete-matrix)<br>
-3. [Client, Managers & Sharding Classes](#3-client-managers--sharding-classes)<br>
+# فصل ۱: اولین خط، متغیر و نوع داده
 
-**Part II — Core API**<br>
-4. [Application, Teams & OAuth2](#4-application-teams--oauth2)<br>
-5. [Guild — Properties & Methods](#5-guild--properties--methods)<br>
-6. [GuildMember & User](#6-guildmember--user)<br>
-7. [Channels — Text, Voice, Category, Thread, Forum, Stage](#7-channels--text-voice-category-thread-forum-stage)<br>
-8. [Message, Attachment, Reaction & Poll](#8-message-attachment-reaction--poll)<br>
-9. [Embeds — Complete Reference](#9-embeds--complete-reference)<br>
-10. [UI Components — Buttons, Selects, Modals & Components V2](#10-ui-components--buttons-selects-modals--components-v2)<br>
+## ۱.۱ چاپ کردن
 
-**Part III — Advanced API**<br>
-11. [Application Commands](#11-application-commands)<br>
-12. [Interactions — Reply, Defer & Follow-up](#12-interactions--reply-defer--follow-up)<br>
-13. [Permissions, Roles, Timeouts & Audit Logs](#13-permissions-roles-timeouts--audit-logs)<br>
-14. [AutoMod — Rules, Triggers & Actions](#14-automod--rules-triggers--actions)<br>
-15. [Scheduled Events](#15-scheduled-events)<br>
-16. [Stickers, Emojis & Integrations](#16-stickers-emojis--integrations)<br>
-17. [Webhooks](#17-webhooks)<br>
-18. [Voice — Connections, Audio & Stage Channels](#18-voice--connections-audio--stage-channels)<br>
+```js
+console.log('Hello Nova City');
+```
 
-**Part IV — Events & Scheduling**<br>
-19. [The Complete Event Reference](#19-the-complete-event-reference)<br>
-20. [Partials & Raw Gateway Events](#20-partials--raw-gateway-events)<br>
-21. [Presence, Status & Activity](#21-presence-status--activity)<br>
-22. [Background Tasks](#22-background-tasks)<br>
-
-**Part V — Production**<br>
-23. [Command & Event Handlers (the "Cogs" of discord.js)](#23-command--event-handlers-the-cogs-of-discordjs)<br>
-24. [Error Handling](#24-error-handling)<br>
-25. [Rate Limits, Sharding & Logging](#25-rate-limits-sharding--logging)<br>
-26. [Best Practices & Security](#26-best-practices--security)<br>
-27. [Troubleshooting — The 25 Most Common Errors](#27-troubleshooting--the-25-most-common-errors)<br>
-28. [Complete Runnable Project — "Studio Bot"](#28-complete-runnable-project--studio-bot)<br>
-29. [Master Cheat Sheet](#29-master-cheat-sheet)<br>
-
----
-
-# Part I — Foundations
-
-## 1. Introduction, Installation & Project Setup
-
-`discord.js` is a **Node.js library** for the Discord API. It is **object-oriented**, **promise-based** (`async`/`await`) and **event-driven**. This guide targets **v14.28.1**.
-
-Three ideas explain most of the library:
-
-| Idea | Meaning |
+| کاراکتر | معنی |
 |---|---|
-| **Client** | Your bot's connection to Discord |
-| **Events** | Discord tells you something happened; your function runs |
-| **Managers** | Objects such as `guild.members` that hold a cache and talk to the API |
+| `console` | ترمینال برنامه |
+| `.` | «از داخلِ آن» |
+| `log` | ابزار چاپ |
+| `(` | «ورودی را می‌دهم» |
+| `'` | شروع متن |
+| `Hello Nova City` | خود متن |
+| `'` | پایان متن |
+| `)` | پایان ورودی |
+| `;` | پایان دستور |
 
-### 1.1 Installation
+اگر `'` آخر را پاک کنی، خطای `SyntaxError` می‌گیری: Node نمی‌فهمد متن کجا تمام شده.
+
+## ۱.۲ متغیر
+
+متغیر یعنی جعبه‌ای که اسم دارد.
+
+```js
+const serverName = 'Nova City';
+let memberCount = 2000;
+memberCount = memberCount + 1;
+console.log(serverName, memberCount); // Nova City 2001
+```
+
+| تکه | معنی |
+|---|---|
+| `const` | جعبه‌ای که محتوایش عوض نمی‌شود |
+| `let` | جعبه‌ای که محتوایش می‌تواند عوض شود |
+| `serverName` | اسم به سبک camelCase: کلمه‌ی دوم با حرف بزرگ |
+| `=` | «بریز داخل جعبه»، نه «مساوی است» |
+| `+` | جمع |
+| `,` | دو چیز را جدا می‌کند |
+| `//` | توضیح برای انسان؛ Node نادیده‌اش می‌گیرد |
+
+قاعده: همیشه `const`؛ فقط اگر لازم شد `let`.
+
+## ۱.۳ نوع داده
+
+| نوع | مثال | توضیح |
+|---|---|---|
+| String | `'hello'` | متن |
+| Number | `42`، `3.5` | عدد |
+| Boolean | `true`، `false` | درست یا غلط |
+| `undefined` | مقداری داده نشده | |
+| `null` | «عمداً خالی» | |
+
+⚠️ ID دیسکورد را همیشه **متن** بنویس: `'123456789012345678'`. عددش آن‌قدر بزرگ است که Number دقتش را از دست می‌دهد.
+
+## ۱.۴ متن با متغیر
+
+```js
+const name = 'Sara';
+const level = 7;
+console.log(`${name} reached level ${level}!`);
+```
+
+علامت `` ` `` (backtick، زیر کلید Esc) اجازه می‌دهد با `${ }` متغیر را داخل متن بگذاری.
+
+## 🧩 چالش ۱
+
+**سناریو:** پیام «Ali has 350 coins» را با دو متغیر بساز، بعد ۵۰ سکه اضافه کن و دوباره چاپ کن.
+
+**جواب:**
+
+```js
+const username = 'Ali';
+let coins = 350;
+console.log(`${username} has ${coins} coins`);
+coins += 50; // same as: coins = coins + 50
+console.log(`${username} has ${coins} coins`);
+```
+
+---
+
+# فصل ۲: شرط و تابع
+
+## ۲.۱ شرط
+
+```js
+const warnings = 3;
+
+if (warnings >= 3) {
+  console.log('Timeout this member');
+} else if (warnings > 0) {
+  console.log('Watch this member');
+} else {
+  console.log('Clean record');
+}
+```
+
+| تکه | معنی |
+|---|---|
+| `if` | اگر |
+| `( )` | شرط داخل پرانتز |
+| `>=` | بزرگ‌تر یا مساوی |
+| `{ }` | کارهایی که با درست بودن شرط انجام می‌شود |
+| `else if` | وگرنه اگر |
+| `else` | در غیر این صورت |
+
+| عملگر | معنی |
+|---|---|
+| `===` / `!==` | برابر / نابرابر |
+| `&&` | «و»: هر دو درست |
+| `\|\|` | «یا»: یکی کافی است |
+| `!` | برعکس کن |
+
+## ۲.۲ تابع
+
+تابع مثل دستور پخت است: یک بار می‌نویسی، بارها استفاده می‌کنی.
+
+```js
+function welcome(name) {
+  return `Welcome, ${name}!`;
+}
+
+const double = (number) => number * 2;
+
+console.log(welcome('Sara'));
+console.log(double(21));
+```
+
+| تکه | معنی |
+|---|---|
+| `function` | تعریف تابع |
+| `welcome` | اسم تابع |
+| `(name)` | ورودی (parameter) |
+| `return` | خروجی را تحویل بده و تمام کن |
+| `welcome('Sara')` | صدا زدن تابع |
+| `=>` | شکل کوتاه تابع (arrow function) |
+| `*` | ضرب |
+
+## ۲.۳ خروج زودهنگام
+
+```js
+function canKick(isModerator, targetIsOwner) {
+  if (!isModerator) return false;
+  if (targetIsOwner) return false;
+  return true;
+}
+```
+
+حالت‌های بد را اول رد کن تا کد تو در تو نشود. در بات‌ها همه‌جا از این استفاده می‌کنیم.
+
+## 🧩 چالش ۲
+
+**سناریو:** تابعی بنویس که با گرفتن XP، لِول را برگرداند. هر ۱۰۰ امتیاز یک لِول است.
+
+**جواب:**
+
+```js
+function levelFromXp(xp) {
+  return Math.floor(xp / 100); // round down
+}
+
+console.log(levelFromXp(250)); // 2
+```
+
+---
+
+# فصل ۳: Object، Array و حلقه
+
+## ۳.۱ Object
+
+چند مشخصه‌ی یک چیز، مثل کارت عضویت:
+
+```js
+const member = {
+  name: 'Sara',
+  level: 7,
+  roles: ['Member', 'Helper'],
+};
+
+console.log(member.name);
+member.level += 1;
+const { name, level } = member; // destructuring
+console.log(name, level);
+```
+
+`{ }` شیء می‌سازد، `key: value` یک مشخصه است و `.` آن را می‌خواند.
+
+## ۳.۲ Array و متدها
+
+```js
+const names = ['Ali', 'Sara', 'Reza'];
+
+console.log(names[0]);      // first item: counting starts at 0
+console.log(names.length);  // 3
+names.push('Mina');
+
+for (const name of names) {
+  console.log(`Hello ${name}`);
+}
+
+const short = names.filter((name) => name.length <= 3);
+const upper = names.map((name) => name.toUpperCase());
+const found = names.find((name) => name.startsWith('S'));
+console.log(short, upper, found);
+```
+
+| متد | کار |
+|---|---|
+| `push` | به آخر اضافه کن |
+| `filter` | موردهای دارای شرط |
+| `map` | همه را تبدیل کن |
+| `find` | اولین مورد دارای شرط |
+| `sort` | مرتب کن |
+| `join` | به هم بچسبان و متن بساز |
+
+## 🧩 چالش ۳
+
+**سناریو:** سه عضو با XP داری. نام‌ها را از بیشترین XP تا کمترین چاپ کن.
+
+**جواب:**
+
+```js
+const members = [
+  { name: 'Ali', xp: 120 },
+  { name: 'Sara', xp: 900 },
+  { name: 'Reza', xp: 430 },
+];
+
+members.sort((a, b) => b.xp - a.xp);
+
+const text = members.map((m, i) => `${i + 1}. ${m.name} (${m.xp})`).join('\n');
+console.log(text);
+```
+
+`\n` یعنی «برو خط بعد».
+
+---
+
+# فصل ۴: async، await، خطا و ماژول
+
+## ۴.۱ چرا await؟
+
+فرستادن پیام به دیسکورد زمان می‌برد. تابع بلافاصله یک **Promise** (قول) برمی‌گرداند. `await` یعنی «تا عمل شدن قول صبر کن». بقیه‌ی برنامه در این مدت کار می‌کند.
+
+```js
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+async function countdown() {
+  console.log('Starting...');
+  await sleep(1000);
+  console.log('Done');
+}
+
+await countdown();
+```
+
+`ms` یعنی میلی‌ثانیه (۱۰۰۰ = یک ثانیه). `async` قبل از تابع اجازه‌ی استفاده از `await` را داخلش می‌دهد. برای `await` بیرون از تابع، فایل را `test.mjs` نام بگذار.
+
+## ۴.۲ مدیریت خطا
+
+```js
+try {
+  JSON.parse('not json');
+} catch (error) {
+  console.log('Something failed:', error.message);
+}
+```
+
+`try` امتحان می‌کند و اگر خطا رخ داد، `catch` آن را می‌گیرد و برنامه نمی‌میرد.
+
+## ۴.۳ ماژول
+
+```js
+// math.mjs
+export const add = (a, b) => a + b;
+```
+
+```js
+// main.mjs
+import { add } from './math.mjs';
+console.log(add(2, 3));
+```
+
+`export` یعنی «بیرون بده» و `import` یعنی «بیاور».
+
+---
+
+# بخش اول: اولین بات
+
+# فصل ۵: آماده‌سازی
+
+## ۵.۱ سه بازیگر داستان
+
+- **Discord** مثل اداره‌ی پست است: پیام‌ها را می‌برد و می‌آورد.
+- **بات تو** یک برنامه است که روی کامپیوترت اجرا می‌شود. اگر برنامه را ببندی، بات آفلاین می‌شود.
+- **discord.js** مترجم بین برنامه‌ی تو و دیسکورد است.
+
+## ۵.۲ نصب Node.js
+
+مرورگر می‌تواند JavaScript را اجرا کند. **Node.js** همین کار را بیرون از مرورگر انجام می‌دهد.
+
+روی Void Linux:
+
+```bash
+sudo xbps-install -S nodejs
+node -v
+npm -v
+```
+
+| تکه | معنی |
+|---|---|
+| `sudo` | با دسترسی مدیر اجرا کن |
+| `xbps-install` | ابزار نصب برنامه در Void |
+| `-` | از اینجا یک گزینه شروع می‌شود |
+| `S` | اول فهرست بسته‌ها را به‌روز کن (Sync) |
+| `nodejs` | اسم بسته |
+| `node -v` | نسخه (version) نصب‌شده را نشان بده |
+| `npm` | مدیر بسته‌های Node؛ کتابخانه‌ها را دانلود می‌کند |
+
+عدد `node -v` باید `v22.13` یا بالاتر باشد.
+
+## ۵.۳ ساخت بات در Developer Portal
+
+1. به `https://discord.com/developers/applications` برو.
+2. دکمه‌ی **New Application** را بزن و اسم `Discy` را بده.
+3. در صفحه‌ی **General Information** مقدار **Application ID** را کپی کن.
+4. به بخش **Bot** برو، **Reset Token** را بزن و توکن را کپی کن.
+
+> ⚠️ **توکن رمز عبور بات است.** هر کسی آن را داشته باشد کنترل بات را دارد. آن را در چت، اسکرین‌شات یا GitHub نگذار. اگر لو رفت، فوراً Reset کن.
+
+## ۵.۴ دعوت بات به سرور
+
+در **OAuth2 → URL Generator** این‌ها را تیک بزن:
+
+- در Scopes: گزینه‌ی `bot` و `applications.commands`
+- در Bot Permissions: گزینه‌ی `View Channels` و `Send Messages`
+
+لینک ساخته‌شده را باز کن و سرور را انتخاب کن. برای تمرین از یک سرور تستی استفاده کن، نه خود Nova City.
+
+## ۵.۵ گرفتن Server ID
+
+در دیسکورد: **User Settings → Advanced → Developer Mode** را روشن کن. بعد روی اسم سرور راست‌کلیک کن و **Copy Server ID** را بزن.
+
+---
+
+# فصل ۶: ساخت پروژه
+
+## ۶.۱ دستورها
+
+```bash
+mkdir discy
+cd discy
+npm init -y
+npm pkg set type=module
+npm install discord.js
+```
+
+| تکه | معنی |
+|---|---|
+| `mkdir` | make directory: یک پوشه بساز |
+| `discy` | اسم پوشه |
+| `cd` | change directory: برو داخل پوشه |
+| `npm init` | پروژه را شروع کن و `package.json` بساز |
+| `-y` | به همه‌ی سؤال‌ها جواب yes بده |
+| `npm pkg set` | یک مقدار را داخل `package.json` بنویس |
+| `type=module` | از سبک جدید `import` استفاده می‌کنم |
+| `npm install discord.js` | کتابخانه را دانلود کن |
+
+بعد از این‌ها سه چیز جدید می‌بینی: `package.json` (شناسنامه‌ی پروژه)، `package-lock.json` (نسخه‌ی دقیق کتابخانه‌ها) و `node_modules` (خود کتابخانه‌ها؛ دست نزن).
+
+## ۶.۲ فایل `.env`
+
+در VS Code فایلی به اسم `.env` بساز:
+
+```
+DISCORD_TOKEN=paste_your_token_here
+CLIENT_ID=paste_application_id_here
+GUILD_ID=paste_server_id_here
+```
+
+- نقطه‌ی اول اسم `.env` یعنی فایل مخفی است.
+- `=` یعنی «این اسم، این مقدار را دارد».
+- دور `=` **فاصله نگذار**.
+- اسم‌ها با حروف بزرگ و `_` نوشته می‌شوند. این یک قرارداد برای تنظیمات است.
+- `GUILD` همان اسم فنی «سرور» در دیسکورد است.
+
+## ۶.۳ فایل `.gitignore`
+
+```
+node_modules/
+.env
+```
+
+هر خط یعنی: Git این را نبیند. `/` آخر یعنی این یک پوشه است.
+
+---
+
+# فصل ۷: بات آنلاین می‌شود
+
+## ۷.۱ کل کد
+
+فایل `index.js`:
+
+```js
+import { Client, Events, GatewayIntentBits } from 'discord.js';
+
+const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+
+client.once(Events.ClientReady, (readyClient) => {
+  console.log(`Logged in as ${readyClient.user.tag}`);
+});
+
+client.login(process.env.DISCORD_TOKEN);
+```
+
+اجرا:
+
+```bash
+node --env-file=.env index.js
+```
+
+`--env-file=.env` یعنی «قبل از اجرا، مقدارهای `.env` را بخوان». دو خط تیره `--` برای گزینه‌هایی است که اسم کامل دارند. برای توقف: `Ctrl + C`.
+
+## ۷.۲ خط ۱
+
+```js
+import { Client, Events, GatewayIntentBits } from 'discord.js';
+```
+
+| کاراکتر / کلمه | معنی و دلیل |
+|---|---|
+| `import` | «از جای دیگری چیزی بیاور» |
+| `{` | شروع فهرست چیزهایی که می‌خواهم |
+| `Client` | قالب ساخت بات |
+| `,` | جداکننده‌ی آیتم‌ها |
+| `Events` | فهرست اسم رویدادها |
+| `GatewayIntentBits` | فهرست intentها؛ Gateway یعنی اتصال زنده به دیسکورد |
+| `}` | پایان فهرست |
+| `from` | «از کجا؟» |
+| `'` و `'` | شروع و پایان یک متن (string) |
+| `discord.js` | اسم کتابخانه؛ اینجا نقطه بخشی از اسم است |
+| `;` | پایان دستور، مثل نقطه‌ی آخر جمله |
+
+مقایسه با Python که بلدی: این همان `from discord import Client` است، با ترتیب برعکس.
+
+## ۷.۳ خط ۲
+
+```js
+const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+```
+
+| کاراکتر / کلمه | معنی و دلیل |
+|---|---|
+| `const` | یک اسم می‌سازم که دوباره به چیز دیگری وصل نمی‌شود |
+| `client` | اسمی که خودمان انتخاب کردیم (حرف کوچک) |
+| `=` | مقدار سمت راست را در اسم سمت چپ بگذار |
+| `new` | از روی قالب، یک نمونه‌ی جدید بساز |
+| `Client` | قالب (class)، با حرف بزرگ |
+| `(` | شروع ورودی‌ها |
+| `{` | شروع یک **object**: مجموعه‌ی «اسم: مقدار»، شبیه dict |
+| `intents` | اسم تنظیم: کدام خبرها را می‌خواهم |
+| `:` | مقدارِ این اسم در ادامه است |
+| `[` | شروع **array**، شبیه list |
+| `GatewayIntentBits` | فهرست intentها |
+| `.` | «از داخلش بردار» |
+| `Guilds` | خبرهای مربوط به سرور و کانال‌ها |
+| `]` | پایان array |
+| `}` | پایان object |
+| `)` | پایان ورودی‌ها |
+| `;` | پایان دستور |
+
+ترتیب بسته شدن همیشه برعکس باز شدن است: `({[` و بعد `]})`.
+
+## ۷.۴ بلوک رویداد
+
+```js
+client.once(Events.ClientReady, (readyClient) => {
+  console.log(`Logged in as ${readyClient.user.tag}`);
+});
+```
+
+| کاراکتر / کلمه | معنی و دلیل |
+|---|---|
+| `client` | بات |
+| `.` | دسترسی به چیزی داخل آن |
+| `once` | «فقط **یک بار** گوش بده» |
+| `(` | شروع ورودی‌ها |
+| `Events.ClientReady` | رویداد «بات آماده شد» |
+| `,` | ورودی دوم |
+| `(readyClient)` | تابع یک ورودی می‌گیرد: باتِ آماده. اسمش دلخواه است |
+| `=>` | arrow: «با این ورودی، کارِ بعدی را بکن» |
+| `{` | شروع بدنه‌ی تابع |
+| `console` | ترمینال برنامه |
+| `log` | چاپ کن، مثل `print` |
+| `` ` `` | backtick: متنی که می‌شود داخلش متغیر گذاشت، مثل f-string |
+| `${` | از اینجا کد است نه متن |
+| `readyClient.user.tag` | بات ← حساب کاربری آن ← اسمش |
+| `}` | پایان کدِ داخل متن |
+| `` ` `` | پایان متن |
+| `)` | پایان `log` |
+| `;` | پایان دستور |
+| `}` | پایان بدنه‌ی تابع |
+| `)` | پایان `once` |
+| `;` | پایان دستور |
+
+دو فاصله‌ی اول خط (indent) برای خوانایی است. برخلاف Python اجباری نیست، ولی همیشه رعایتش کن.
+
+## ۷.۵ خط آخر
+
+```js
+client.login(process.env.DISCORD_TOKEN);
+```
+
+| تکه | معنی |
+|---|---|
+| `client.login` | وصل شو |
+| `(` `)` | ورودی تابع |
+| `process` | همین برنامه‌ی در حال اجرا |
+| `.env` | تنظیمات محیطی برنامه |
+| `.DISCORD_TOKEN` | مقداری که در فایل `.env` نوشتیم |
+
+## 🧩 چالش ۴
+
+**سناریو:** مدیر Nova City می‌خواهد بعد از آنلاین شدن Discy، در ترمینال ببیند بات در چند سرور است.
+
+راهنمایی: تعداد سرورها در `readyClient.guilds.cache.size` است. اول خودت بنویس.
+
+**جواب کامل:**
+
+```js
+import { Client, Events, GatewayIntentBits } from 'discord.js';
+
+const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+
+client.once(Events.ClientReady, (readyClient) => {
+  console.log(`Logged in as ${readyClient.user.tag}`);
+  console.log(`Serving ${readyClient.guilds.cache.size} server(s)`);
+});
+
+client.login(process.env.DISCORD_TOKEN);
+```
+
+---
+
+# فصل ۸: دستور `/ping`
+
+Slash command دو مرحله دارد:
+
+1. **ثبت:** به دیسکورد می‌گوییم چنین دستوری وجود دارد.
+2. **پاسخ:** وقتی کسی آن را زد، بات جواب می‌دهد.
+
+مثل رستوران: اول اسم غذا را در منو می‌نویسی، بعد وقتی سفارش دادند آن را می‌پزی.
+
+## ۸.۱ ثبت دستور: `deploy.js`
+
+```js
+import { REST, Routes, SlashCommandBuilder } from 'discord.js';
+
+const ping = new SlashCommandBuilder()
+  .setName('ping')
+  .setDescription('Check if Discy is alive');
+
+const rest = new REST().setToken(process.env.DISCORD_TOKEN);
+
+await rest.put(
+  Routes.applicationGuildCommands(process.env.CLIENT_ID, process.env.GUILD_ID),
+  { body: [ping.toJSON()] },
+);
+
+console.log('Command registered.');
+```
+
+| تکه | معنی |
+|---|---|
+| `REST` | راه فرستادن درخواست تکی به دیسکورد (بدون اتصال زنده) |
+| `Routes` | آدرس‌های آماده‌ی API |
+| `SlashCommandBuilder` | سازنده‌ی تعریف دستور |
+| `.setName('ping')` | اسم دستور؛ باید با حروف کوچک و بدون فاصله باشد |
+| `.setDescription(...)` | توضیحی که کاربر زیر دستور می‌بیند |
+| `.` در اول خط | ادامه‌ی خط قبل است (chaining) |
+| `setToken` | بگو با کدام بات هستی |
+| `await` | صبر کن تا این کار تمام شود |
+| `put` | «فهرست دستورها را **جایگزین** کن» |
+| `applicationGuildCommands(a, b)` | آدرس دستورهای بات `a` در سرور `b` |
+| `body` | محتوای درخواست |
+| `[ ]` | فهرست دستورها |
+| `toJSON()` | تبدیل به شکلی که دیسکورد می‌فهمد؛ `()` یعنی اجرایش کن |
+| `,` بعد از آخرین ورودی | مجاز است و اضافه کردن خط بعدی را راحت می‌کند |
+
+```bash
+node --env-file=.env deploy.js
+```
+
+فقط وقتی اسم، توضیح یا ورودی‌های دستور تغییر کرد دوباره اجرایش کن.
+
+## ۸.۲ پاسخ دادن: `index.js`
+
+```js
+import { Client, Events, GatewayIntentBits } from 'discord.js';
+
+const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+
+client.once(Events.ClientReady, (readyClient) => {
+  console.log(`Logged in as ${readyClient.user.tag}`);
+});
+
+client.on(Events.InteractionCreate, async (interaction) => {
+  if (!interaction.isChatInputCommand()) return;
+
+  if (interaction.commandName === 'ping') {
+    await interaction.reply('Pong!');
+  }
+});
+
+client.login(process.env.DISCORD_TOKEN);
+```
+
+| تکه | معنی |
+|---|---|
+| `on` | **هر بار** گوش بده (فرقش با `once`) |
+| `InteractionCreate` | کسی با بات تعامل کرد |
+| `async` | داخل این تابع می‌خواهم از `await` استفاده کنم |
+| `interaction` | اطلاعات همین تعامل: چه کسی، کجا، چه دستوری |
+| `if` | اگر |
+| `!` | «نه» |
+| `isChatInputCommand()` | آیا slash command است؟ |
+| `return` | از تابع خارج شو |
+| `===` | دقیقاً برابر است؟ (`=` یعنی مقدار دادن، `===` یعنی مقایسه) |
+| `await` | منتظر بمان تا پیام فرستاده شود |
+| `reply` | جواب بده |
+
+> دیسکورد فقط **۳ ثانیه** برای جواب اول صبر می‌کند.
+
+## 🧩 چالش ۵
+
+**سناریو:** عضوهای Nova City می‌گویند بات کند است. `/ping` باید تأخیر اتصال را هم نشان بدهد.
+
+راهنمایی: تأخیر در `client.ws.ping` است.
+
+**جواب کامل `index.js`:**
+
+```js
+import { Client, Events, GatewayIntentBits } from 'discord.js';
+
+const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+
+client.once(Events.ClientReady, (readyClient) => {
+  console.log(`Logged in as ${readyClient.user.tag}`);
+});
+
+client.on(Events.InteractionCreate, async (interaction) => {
+  if (!interaction.isChatInputCommand()) return;
+
+  if (interaction.commandName === 'ping') {
+    await interaction.reply(`Pong! ${client.ws.ping} ms`);
+  }
+});
+
+client.login(process.env.DISCORD_TOKEN);
+```
+
+در چند ثانیه‌ی اول ممکن است عدد `-1` ببینی، چون هنوز اندازه‌گیری نشده.
+
+---
+
+# فصل ۹: هر دستور در یک فایل
+
+اگر ۵۰ دستور را در `index.js` بنویسی، پیدا کردن هیچ‌چیز ممکن نیست. ساختار جدید (شبیه Cog در `discord.py`):
+
+```
+discy/
+├── .env
+├── .gitignore
+├── package.json
+├── index.js
+├── deploy.js
+├── load.js
+└── commands/
+    ├── ping.js
+    └── server.js
+```
+
+## ۹.۱ `commands/ping.js`
+
+```js
+import { SlashCommandBuilder } from 'discord.js';
+
+export const data = new SlashCommandBuilder()
+  .setName('ping')
+  .setDescription('Check if Discy is alive');
+
+export async function execute(interaction) {
+  await interaction.reply(`Pong! ${interaction.client.ws.ping} ms`);
+}
+```
+
+| تکه | معنی |
+|---|---|
+| `export` | «فایل‌های دیگر اجازه دارند این را `import` کنند» |
+| `data` | تعریف دستور |
+| `function` | تعریف تابع |
+| `execute` | کاری که هنگام اجرای دستور انجام می‌شود |
+| `interaction.client` | خود بات، از داخل interaction |
+
+## ۹.۲ `load.js`
+
+```js
+import { readdir } from 'node:fs/promises';
+
+export async function loadCommands() {
+  const folder = new URL('./commands/', import.meta.url);
+  const files = await readdir(folder);
+  const jsFiles = files.filter((file) => file.endsWith('.js'));
+  return Promise.all(jsFiles.map((file) => import(new URL(file, folder))));
+}
+```
+
+| تکه | معنی |
+|---|---|
+| `node:fs/promises` | ابزار داخلی Node برای کار با فایل (fs یعنی file system) |
+| `readdir` | اسم فایل‌های یک پوشه را بخوان |
+| `new URL(a, b)` | آدرس `a` را نسبت به `b` حساب کن |
+| `./` | «همین پوشه» |
+| `import.meta.url` | آدرس همین فایل |
+| `filter` | فقط موردهایی که شرط را دارند نگه دار |
+| `endsWith('.js')` | آیا اسم با `.js` تمام می‌شود؟ |
+| `map` | روی هر مورد یک کار انجام بده و نتیجه‌ها را جمع کن |
+| `import(...)` | فایل را همین الان بارگذاری کن |
+| `Promise.all` | صبر کن تا **همه** تمام شوند |
+| `return` | نتیجه را تحویل بده |
+
+## ۹.۳ `deploy.js` جدید
+
+```js
+import { REST, Routes } from 'discord.js';
+import { loadCommands } from './load.js';
+
+const commands = await loadCommands();
+const body = commands.map((command) => command.data.toJSON());
+
+const rest = new REST().setToken(process.env.DISCORD_TOKEN);
+
+await rest.put(
+  Routes.applicationGuildCommands(process.env.CLIENT_ID, process.env.GUILD_ID),
+  { body },
+);
+
+console.log(`Registered ${body.length} command(s).`);
+```
+
+`{ body }` کوتاه‌شده‌ی `{ body: body }` است. `length` یعنی تعداد موردها.
+
+## ۹.۴ `index.js` جدید
+
+```js
+import { Client, Collection, Events, GatewayIntentBits, MessageFlags } from 'discord.js';
+import { loadCommands } from './load.js';
+
+const client = new Client({ intents: [GatewayIntentBits.Guilds] });
+const commands = new Collection();
+
+for (const command of await loadCommands()) {
+  commands.set(command.data.name, command);
+}
+
+client.once(Events.ClientReady, (readyClient) => {
+  console.log(`Logged in as ${readyClient.user.tag}`);
+});
+
+client.on(Events.InteractionCreate, async (interaction) => {
+  if (!interaction.isChatInputCommand()) return;
+
+  const command = commands.get(interaction.commandName);
+  if (!command) return;
+
+  try {
+    await command.execute(interaction);
+  } catch (error) {
+    console.error(error);
+    if (!interaction.replied && !interaction.deferred) {
+      await interaction.reply({ content: 'Something went wrong.', flags: MessageFlags.Ephemeral });
+    }
+  }
+});
+
+client.login(process.env.DISCORD_TOKEN);
+```
+
+| تکه | معنی |
+|---|---|
+| `Collection` | دفترچه‌ی «کلید ← مقدار»، مثل dict |
+| `for (const x of y)` | برای هر `x` داخل `y` |
+| `set(key, value)` | ذخیره کن |
+| `get(key)` | پیدا کن |
+| `try { }` | این کار را امتحان کن |
+| `catch (error) { }` | اگر خطا داد، به‌جای خاموش شدن این کار را بکن |
+| `&&` | «و» |
+| `replied` / `deferred` | قبلاً جواب داده‌ایم؟ / گفته‌ایم «صبر کن»؟ |
+| `MessageFlags.Ephemeral` | پیام را فقط همان کاربر ببیند |
+
+## 🧩 چالش ۶
+
+**سناریو:** مدیر Nova City دستور `/server` می‌خواهد که اسم سرور و تعداد اعضا را **فقط به خود درخواست‌کننده** نشان بدهد.
+
+راهنمایی: `interaction.guild.name` و `interaction.guild.memberCount`. این دستور نباید در DM کار کند.
+
+**جواب کامل `commands/server.js`:**
+
+```js
+import { InteractionContextType, MessageFlags, SlashCommandBuilder } from 'discord.js';
+
+export const data = new SlashCommandBuilder()
+  .setName('server')
+  .setDescription('Show server information')
+  .setContexts(InteractionContextType.Guild);
+
+export async function execute(interaction) {
+  const { name, memberCount } = interaction.guild;
+
+  await interaction.reply({
+    content: `${name} has ${memberCount} members.`,
+    flags: MessageFlags.Ephemeral,
+  });
+}
+```
+
+`const { name, memberCount } = ...` یعنی این دو مقدار را از داخل object بیرون بکش.
+
+بعد اجرا کن:
+
+```bash
+node --env-file=.env deploy.js
+node --env-file=.env index.js
+```
+
+---
+
+# بخش دوم: ظاهر و تعامل
+
+از اینجا هر دستور جدید را در پوشه‌ی `commands` بساز و بعد `deploy.js` و `index.js` را دوباره اجرا کن. `index.js` فصل ۹ همه را خودکار پیدا می‌کند.
+
+# فصل ۱۰: Embed (کارت زیبا)
+
+### 📄 `commands/rules.js`
+
+```js
+import { EmbedBuilder, SlashCommandBuilder } from 'discord.js';
+
+export const data = new SlashCommandBuilder().setName('rules').setDescription('Show the server rules');
+
+export async function execute(interaction) {
+  const embed = new EmbedBuilder()
+    .setTitle('Nova City Rules')
+    .setColor(0x5865f2)
+    .addFields(
+      { name: '1. Be kind', value: 'No insults or harassment.' },
+      { name: '2. No spam', value: 'Keep channels clean.' },
+    )
+    .setFooter({ text: 'Discy' })
+    .setTimestamp();
+
+  await interaction.reply({ embeds: [embed] });
+}
+```
+
+| تکه | معنی |
+|---|---|
+| `EmbedBuilder` | سازنده‌ی کارت |
+| `0x5865f2` | رنگ؛ `0x` یعنی عدد مبنای ۱۶، همان کد رنگ بدون `#` |
+| `addFields` | ردیف‌های «عنوان + متن» |
+| `embeds: [embed]` | آرایه است، چون هر پیام تا ۱۰ کارت می‌گیرد |
+
+محدودیت‌ها: عنوان ۲۵۶، توضیح ۴۰۹۶، متن هر field ۱۰۲۴ کاراکتر و حداکثر ۲۵ field.
+
+## 🧩 چالش ۷
+
+**سناریو:** دستور `/profile` با ورودی اختیاری `user` بساز که اسم، عکس و تاریخ ساخت حساب را نشان دهد.
+
+### 📄 `commands/profile.js`
+
+```js
+import { EmbedBuilder, SlashCommandBuilder, TimestampStyles, time } from 'discord.js';
+
+export const data = new SlashCommandBuilder()
+  .setName('profile')
+  .setDescription('Show a user profile')
+  .addUserOption((option) => option.setName('user').setDescription('Whose profile'));
+
+export async function execute(interaction) {
+  const user = interaction.options.getUser('user') ?? interaction.user;
+
+  const embed = new EmbedBuilder()
+    .setTitle(user.displayName)
+    .setThumbnail(user.displayAvatarURL({ size: 256 }))
+    .addFields({ name: 'Account created', value: time(user.createdAt, TimestampStyles.LongDate) });
+
+  await interaction.reply({ embeds: [embed] });
+}
+```
+
+`??` یعنی «اگر سمت چپ خالی بود، سمت راست». `(option) => ...` تابعی است که تنظیمات ورودی را می‌گیرد.
+
+---
+
+# فصل ۱۱: دکمه
+
+**سناریو:** رأی‌گیری برای شب بازی Nova City.
+
+### 📄 `commands/gamenight.js`
+
+```js
+import { ActionRowBuilder, ButtonBuilder, ButtonStyle, MessageFlags, SlashCommandBuilder } from 'discord.js';
+
+export const data = new SlashCommandBuilder().setName('gamenight').setDescription('Who is joining tonight?');
+
+export async function execute(interaction) {
+  const joined = new Set();
+  const button = new ButtonBuilder().setCustomId('join').setLabel('I am in').setStyle(ButtonStyle.Success);
+  const row = new ActionRowBuilder().addComponents(button);
+
+  const response = await interaction.reply({
+    content: 'Game night! Players: 0',
+    components: [row],
+    withResponse: true,
+  });
+
+  const collector = response.resource.message.createMessageComponentCollector({ time: 60_000 });
+
+  collector.on('collect', async (click) => {
+    if (joined.has(click.user.id)) {
+      await click.reply({ content: 'You already joined.', flags: MessageFlags.Ephemeral });
+      return;
+    }
+    joined.add(click.user.id);
+    await click.update(`Game night! Players: ${joined.size}`);
+  });
+
+  collector.on('end', async () => {
+    button.setDisabled(true);
+    await interaction.editReply({ components: [row] }).catch(console.error);
+  });
+}
+```
+
+| تکه | معنی |
+|---|---|
+| `Set` | فهرستی که تکراری قبول نمی‌کند |
+| `setCustomId` | اسم مخفی دکمه |
+| `ActionRowBuilder` | ردیف؛ دکمه باید داخل ردیف باشد |
+| `withResponse: true` | پیام ساخته‌شده را به من برگردان |
+| `collector` | گوش‌به‌زنگِ کلیک‌ها |
+| `60_000` | شصت هزار میلی‌ثانیه؛ `_` فقط برای خوانایی است |
+| `update` | همان پیام را تغییر بده |
+
+نکته: collector فقط تا وقتی بات روشن است کار می‌کند.
+
+## 🧩 چالش ۸
+
+**سناریو:** دکمه‌ی دومی به اسم «Leave» اضافه کن.
+
+**راه حل کامل `commands/gamenight.js`:**
+
+```js
+import { ActionRowBuilder, ButtonBuilder, ButtonStyle, SlashCommandBuilder } from 'discord.js';
+
+export const data = new SlashCommandBuilder().setName('gamenight').setDescription('Who is joining tonight?');
+
+export async function execute(interaction) {
+  const joined = new Set();
+  const row = new ActionRowBuilder().addComponents(
+    new ButtonBuilder().setCustomId('join').setLabel('I am in').setStyle(ButtonStyle.Success),
+    new ButtonBuilder().setCustomId('leave').setLabel('Leave').setStyle(ButtonStyle.Danger),
+  );
+
+  const response = await interaction.reply({
+    content: 'Game night! Players: 0',
+    components: [row],
+    withResponse: true,
+  });
+
+  const collector = response.resource.message.createMessageComponentCollector({ time: 60_000 });
+
+  collector.on('collect', async (click) => {
+    if (click.customId === 'join') joined.add(click.user.id);
+    else joined.delete(click.user.id);
+    await click.update(`Game night! Players: ${joined.size}`);
+  });
+
+  collector.on('end', async () => {
+    await interaction.editReply({ components: [] }).catch(console.error);
+  });
+}
+```
+
+---
+
+# فصل ۱۲: Modal (فرم)
+
+### 📄 `commands/suggest.js`
+
+```js
+import {
+  LabelBuilder,
+  MessageFlags,
+  ModalBuilder,
+  SlashCommandBuilder,
+  TextInputBuilder,
+  TextInputStyle,
+} from 'discord.js';
+
+export const data = new SlashCommandBuilder().setName('suggest').setDescription('Send a suggestion');
+
+export async function execute(interaction) {
+  const id = `suggest:${interaction.id}`;
+  const input = new TextInputBuilder().setCustomId('idea').setStyle(TextInputStyle.Paragraph).setMaxLength(500);
+  const modal = new ModalBuilder()
+    .setCustomId(id)
+    .setTitle('Suggestion')
+    .addLabelComponents(new LabelBuilder().setLabel('Your idea').setTextInputComponent(input));
+
+  await interaction.showModal(modal);
+
+  const submit = await interaction
+    .awaitModalSubmit({ filter: (i) => i.customId === id, time: 120_000 })
+    .catch(() => null);
+  if (!submit) return;
+
+  const idea = submit.fields.getTextInputValue('idea');
+  console.log(`Suggestion from ${submit.user.tag}: ${idea}`);
+  await submit.reply({ content: 'Thanks! Your idea was saved to the log.', flags: MessageFlags.Ephemeral });
+}
+```
+
+`filter` مطمئن می‌شود فرمِ همین دفعه را گرفته‌ایم. `.catch(() => null)` یعنی اگر وقت تمام شد، به‌جای خطا `null` بده.
+
+---
+
+# بخش سوم: مدیریت و دیتابیس
+
+# فصل ۱۳: kick و timeout امن
+
+دو قانون: **کاربر** باید اجازه داشته باشد و **نقش بات** باید بالاتر از نقش هدف باشد. در دعوت بات، اجازه‌ی `Kick Members` و `Timeout Members` را هم بده.
+
+### 📄 `utils/checks.js`
+
+```js
+export function checkTarget(interaction, target) {
+  if (!target) return 'That user is not in this server.';
+  if (target.id === interaction.user.id) return 'You cannot do that to yourself.';
+
+  const isOwner = interaction.user.id === interaction.guild.ownerId;
+  const higher = interaction.member.roles.highest.comparePositionTo(target.roles.highest) > 0;
+  if (!isOwner && !higher) return 'That member has an equal or higher role than you.';
+
+  if (!target.manageable) return 'My role is too low for that member.';
+  return null;
+}
+```
+
+تابع یا متن خطا را برمی‌گرداند یا `null` (یعنی مشکلی نیست).
+
+### 📄 `commands/kick.js`
+
+```js
+import { InteractionContextType, MessageFlags, PermissionFlagsBits, SlashCommandBuilder } from 'discord.js';
+import { checkTarget } from '../utils/checks.js';
+
+export const data = new SlashCommandBuilder()
+  .setName('kick')
+  .setDescription('Kick a member')
+  .addUserOption((o) => o.setName('member').setDescription('Who').setRequired(true))
+  .addStringOption((o) => o.setName('reason').setDescription('Why'))
+  .setDefaultMemberPermissions(PermissionFlagsBits.KickMembers)
+  .setContexts(InteractionContextType.Guild);
+
+export async function execute(interaction) {
+  const target = interaction.options.getMember('member');
+  const reason = interaction.options.getString('reason') ?? 'No reason given';
+
+  const problem = checkTarget(interaction, target);
+  if (problem) {
+    await interaction.reply({ content: problem, flags: MessageFlags.Ephemeral });
+    return;
+  }
+
+  await target.kick(reason);
+  await interaction.reply(`Kicked **${target.user.tag}**. Reason: ${reason}`);
+}
+```
+
+`..` یعنی «یک پوشه برگرد بالا». `**متن**` در دیسکورد متن را پررنگ می‌کند.
+
+## 🧩 چالش ۹
+
+**سناریو:** دستور `/mute` بساز که عضو را برای چند دقیقه timeout کند.
+
+### 📄 `commands/mute.js`
+
+```js
+import { InteractionContextType, MessageFlags, PermissionFlagsBits, SlashCommandBuilder } from 'discord.js';
+import { checkTarget } from '../utils/checks.js';
+
+export const data = new SlashCommandBuilder()
+  .setName('mute')
+  .setDescription('Timeout a member')
+  .addUserOption((o) => o.setName('member').setDescription('Who').setRequired(true))
+  .addIntegerOption((o) =>
+    o.setName('minutes').setDescription('How long').setMinValue(1).setMaxValue(40320).setRequired(true),
+  )
+  .setDefaultMemberPermissions(PermissionFlagsBits.ModerateMembers)
+  .setContexts(InteractionContextType.Guild);
+
+export async function execute(interaction) {
+  const target = interaction.options.getMember('member');
+  const minutes = interaction.options.getInteger('minutes', true);
+
+  const problem = checkTarget(interaction, target);
+  if (problem || !target.moderatable) {
+    await interaction.reply({ content: problem ?? 'I cannot timeout that member.', flags: MessageFlags.Ephemeral });
+    return;
+  }
+
+  await target.timeout(minutes * 60_000);
+  await interaction.reply(`Muted **${target.user.tag}** for ${minutes} minutes.`);
+}
+```
+
+`40320` دقیقه یعنی ۲۸ روز، سقف دیسکورد.
+
+---
+
+# فصل ۱۴: دیتابیس SQLite و سیستم warn
+
+اگر هشدارها را در متغیر نگه داری، با خاموش شدن بات پاک می‌شوند. **SQLite** یک دیتابیس داخل یک فایل است و Node خودش آن را دارد (Node 22.13 به بالا؛ ممکن است هشدار `ExperimentalWarning` ببینی).
+
+| مفهوم | تشبیه |
+|---|---|
+| table | یک برگه‌ی Excel |
+| column | ستون |
+| row | یک ردیف داده |
+
+### 📄 `db.js`
+
+```js
+import { DatabaseSync } from 'node:sqlite';
+
+export const db = new DatabaseSync('discy.db');
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS warnings (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    guild_id TEXT NOT NULL,
+    user_id TEXT NOT NULL,
+    reason TEXT NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS levels (
+    guild_id TEXT NOT NULL,
+    user_id TEXT NOT NULL,
+    xp INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (guild_id, user_id)
+  );
+`);
+```
+
+| تکه SQL | معنی |
+|---|---|
+| `CREATE TABLE IF NOT EXISTS` | اگر جدول نیست، بساز |
+| `INTEGER` / `TEXT` | عدد صحیح / متن |
+| `PRIMARY KEY` | شناسه‌ی یکتای هر ردیف |
+| `AUTOINCREMENT` | شماره‌ی خودکار |
+| `NOT NULL` | خالی نماند |
+| `DEFAULT 0` | مقدار اولیه |
+
+`discy.db` را به `.gitignore` اضافه کن.
+
+### 📄 `commands/warn.js`
+
+```js
+import { InteractionContextType, MessageFlags, PermissionFlagsBits, SlashCommandBuilder } from 'discord.js';
+import { db } from '../db.js';
+import { checkTarget } from '../utils/checks.js';
+
+export const data = new SlashCommandBuilder()
+  .setName('warn')
+  .setDescription('Warn a member')
+  .addUserOption((o) => o.setName('member').setDescription('Who').setRequired(true))
+  .addStringOption((o) => o.setName('reason').setDescription('Why').setRequired(true))
+  .setDefaultMemberPermissions(PermissionFlagsBits.ModerateMembers)
+  .setContexts(InteractionContextType.Guild);
+
+export async function execute(interaction) {
+  const target = interaction.options.getMember('member');
+  const reason = interaction.options.getString('reason', true);
+
+  const problem = checkTarget(interaction, target);
+  if (problem) {
+    await interaction.reply({ content: problem, flags: MessageFlags.Ephemeral });
+    return;
+  }
+
+  db.prepare('INSERT INTO warnings (guild_id, user_id, reason) VALUES (?, ?, ?)')
+    .run(interaction.guildId, target.id, reason);
+
+  const { total } = db
+    .prepare('SELECT COUNT(*) AS total FROM warnings WHERE guild_id = ? AND user_id = ?')
+    .get(interaction.guildId, target.id);
+
+  let extra = '';
+  if (total >= 3 && target.moderatable) {
+    await target.timeout(60 * 60_000, 'Reached 3 warnings');
+    extra = ' Timed out for 1 hour.';
+  }
+
+  await interaction.reply(`Warned **${target.user.tag}** (${total} total).${extra}`);
+}
+```
+
+| تکه | معنی |
+|---|---|
+| `INSERT INTO` | ردیف جدید اضافه کن |
+| `?` | جای خالی امن؛ مقدارها در `run` داده می‌شوند |
+| `prepare` | دستور SQL را آماده کن |
+| `run` / `get` / `all` | اجرا / یک ردیف / همه‌ی ردیف‌ها |
+| `SELECT COUNT(*) AS total` | ردیف‌ها را بشمار و اسمش را `total` بگذار |
+| `WHERE` | فقط ردیف‌هایی که... |
+
+> ⚠️ هرگز ورودی کاربر را با `${}` داخل SQL نگذار. این راهِ حمله‌ی **SQL Injection** است. همیشه `?`.
+
+## 🧩 چالش ۱۰
+
+**سناریو:** دستور `/warnings` فهرست هشدارهای یک عضو را نشان دهد.
+
+### 📄 `commands/warnings.js`
+
+```js
+import { InteractionContextType, MessageFlags, PermissionFlagsBits, SlashCommandBuilder } from 'discord.js';
+import { db } from '../db.js';
+
+export const data = new SlashCommandBuilder()
+  .setName('warnings')
+  .setDescription('List warnings of a member')
+  .addUserOption((o) => o.setName('member').setDescription('Who').setRequired(true))
+  .setDefaultMemberPermissions(PermissionFlagsBits.ModerateMembers)
+  .setContexts(InteractionContextType.Guild);
+
+export async function execute(interaction) {
+  const user = interaction.options.getUser('member', true);
+  const rows = db
+    .prepare('SELECT id, reason FROM warnings WHERE guild_id = ? AND user_id = ? ORDER BY id DESC LIMIT 10')
+    .all(interaction.guildId, user.id);
+
+  const list = rows.map((row) => `#${row.id}: ${row.reason}`).join('\n') || 'No warnings.';
+
+  await interaction.reply({
+    content: list.slice(0, 2000),
+    flags: MessageFlags.Ephemeral,
+    allowedMentions: { parse: [] },
+  });
+}
+```
+
+`slice(0, 2000)` چون هر پیام حداکثر ۲۰۰۰ کاراکتر است. `allowedMentions` جلوی ping شدن افراد از داخل متن دلیل را می‌گیرد.
+
+---
+
+# فصل ۱۵: رویدادها، XP و خوش‌آمدگویی
+
+دستور را کاربر صدا می‌زند، ولی **رویداد** خودش اتفاق می‌افتد. برای هر رویداد یک فایل می‌سازیم.
+
+قبل از ادامه: در Developer Portal، بخش Bot، گزینه‌ی **Server Members Intent** را روشن کن.
+
+### 📄 `events/xp.js`
+
+```js
+import { Events } from 'discord.js';
+import { db } from '../db.js';
+
+export const name = Events.MessageCreate;
+
+const lastGain = new Map();
+
+export function execute(message) {
+  if (message.author.bot || !message.inGuild()) return;
+
+  const key = `${message.guildId}:${message.author.id}`;
+  if (Date.now() - (lastGain.get(key) ?? 0) < 60_000) return;
+  lastGain.set(key, Date.now());
+
+  db.prepare(`
+    INSERT INTO levels (guild_id, user_id, xp) VALUES (?, ?, 15)
+    ON CONFLICT (guild_id, user_id) DO UPDATE SET xp = xp + 15
+  `).run(message.guildId, message.author.id);
+}
+```
+
+هر کاربر دقیقه‌ای یک بار XP می‌گیرد تا spam فایده نداشته باشد. `Date.now()` زمان فعلی به میلی‌ثانیه است. `ON CONFLICT ... DO UPDATE` یعنی «اگر ردیف از قبل هست، به‌جای ساختن، به‌روزش کن».
+
+### 📄 `events/welcome.js`
+
+```js
+import { Events } from 'discord.js';
+
+export const name = Events.GuildMemberAdd;
+
+export async function execute(member) {
+  await member.guild.systemChannel?.send(`Welcome to Nova City, ${member}!`);
+}
+```
+
+`?.` یعنی «اگر وجود داشت ادامه بده، وگرنه هیچ کاری نکن».
+
+### 📄 `commands/leaderboard.js`
+
+```js
+import { EmbedBuilder, InteractionContextType, SlashCommandBuilder } from 'discord.js';
+import { db } from '../db.js';
+
+export const data = new SlashCommandBuilder()
+  .setName('leaderboard')
+  .setDescription('Top 10 members')
+  .setContexts(InteractionContextType.Guild);
+
+export async function execute(interaction) {
+  const rows = db
+    .prepare('SELECT user_id, xp FROM levels WHERE guild_id = ? ORDER BY xp DESC LIMIT 10')
+    .all(interaction.guildId);
+
+  const text = rows
+    .map((row, i) => `${i + 1}. <@${row.user_id}>: level ${Math.floor(row.xp / 100)} (${row.xp} XP)`)
+    .join('\n');
+
+  const embed = new EmbedBuilder().setTitle('Leaderboard').setDescription(text || 'Nobody has XP yet.');
+  await interaction.reply({ embeds: [embed] });
+}
+```
+
+`<@ID>` شکل خام mention است.
+
+## ۱۵.۱ بارگذاری رویدادها
+
+نسخه‌ی نهایی دو فایل:
+
+### 📄 `load.js`
+
+```js
+import { readdir } from 'node:fs/promises';
+
+export async function loadFolder(name) {
+  const folder = new URL(`./${name}/`, import.meta.url);
+  const files = await readdir(folder);
+  const jsFiles = files.filter((file) => file.endsWith('.js'));
+  return Promise.all(jsFiles.map((file) => import(new URL(file, folder))));
+}
+
+export const loadCommands = () => loadFolder('commands');
+```
+
+### 📄 `index.js`
+
+```js
+import { Client, Collection, Events, GatewayIntentBits, MessageFlags } from 'discord.js';
+import { loadCommands, loadFolder } from './load.js';
+
+const client = new Client({
+  intents: [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildMembers,
+    GatewayIntentBits.GuildMessages,
+    GatewayIntentBits.GuildVoiceStates,
+  ],
+});
+
+const commands = new Collection();
+for (const command of await loadCommands()) {
+  commands.set(command.data.name, command);
+}
+
+for (const event of await loadFolder('events')) {
+  client.on(event.name, async (...args) => {
+    try {
+      await event.execute(...args);
+    } catch (error) {
+      console.error(error);
+    }
+  });
+}
+
+client.once(Events.ClientReady, (readyClient) => {
+  console.log(`Logged in as ${readyClient.user.tag}`);
+});
+
+client.on(Events.InteractionCreate, async (interaction) => {
+  if (!interaction.isChatInputCommand()) return;
+
+  const command = commands.get(interaction.commandName);
+  if (!command) return;
+
+  try {
+    await command.execute(interaction);
+  } catch (error) {
+    console.error(error);
+    const reply = { content: 'Something went wrong.', flags: MessageFlags.Ephemeral };
+    const send = interaction.replied || interaction.deferred
+      ? interaction.followUp(reply)
+      : interaction.reply(reply);
+    await send.catch(console.error);
+  }
+});
+
+client.on(Events.Error, console.error);
+
+client.login(process.env.DISCORD_TOKEN);
+```
+
+| تکه | معنی |
+|---|---|
+| `...args` | «همه‌ی ورودی‌ها، هر تعداد که بود» |
+| `a ? b : c` | اگر `a` درست بود `b` وگرنه `c` |
+
+---
+
+# بخش چهارم: حرفه‌ای
+
+# فصل ۱۶: Voice
+
+```bash
+npm install @discordjs/voice @snazzah/davey opusscript
+sudo xbps-install -S ffmpeg
+```
+
+یک فایل صوتی که حق استفاده‌اش را داری با اسم `intro.mp3` کنار `index.js` بگذار و به بات اجازه‌ی `Connect` و `Speak` بده.
+
+### 📄 `commands/intro.js`
+
+```js
+import { InteractionContextType, MessageFlags, SlashCommandBuilder } from 'discord.js';
+import {
+  AudioPlayerStatus,
+  VoiceConnectionStatus,
+  createAudioPlayer,
+  createAudioResource,
+  entersState,
+  getVoiceConnection,
+  joinVoiceChannel,
+} from '@discordjs/voice';
+
+export const data = new SlashCommandBuilder()
+  .setName('intro')
+  .setDescription('Play the Nova City intro')
+  .setContexts(InteractionContextType.Guild);
+
+export async function execute(interaction) {
+  const channel = interaction.member.voice.channel;
+  if (!channel) {
+    await interaction.reply({ content: 'Join a voice channel first.', flags: MessageFlags.Ephemeral });
+    return;
+  }
+  if (getVoiceConnection(channel.guild.id)) {
+    await interaction.reply({ content: 'I am already playing.', flags: MessageFlags.Ephemeral });
+    return;
+  }
+
+  await interaction.deferReply();
+
+  const connection = joinVoiceChannel({
+    channelId: channel.id,
+    guildId: channel.guild.id,
+    adapterCreator: channel.guild.voiceAdapterCreator,
+  });
+
+  try {
+    await entersState(connection, VoiceConnectionStatus.Ready, 20_000);
+  } catch (error) {
+    connection.destroy();
+    throw error;
+  }
+
+  const player = createAudioPlayer();
+  connection.subscribe(player);
+  player.on('error', console.error);
+  player.once(AudioPlayerStatus.Idle, () => connection.destroy());
+  player.play(createAudioResource('./intro.mp3'));
+
+  await interaction.editReply('Playing the intro.');
+}
+```
+
+`deferReply` لازم است، چون وصل شدن ممکن است بیشتر از ۳ ثانیه طول بکشد.
+
+---
+
+# فصل ۱۷: مثل حرفه‌ای‌ها
+
+## ۱۷.۱ Git
+
+```bash
+git init
+git add .
+git commit -m "feat: first version of Discy"
+```
+
+قبل از `git add` مطمئن شو `.env` و `discy.db` در `.gitignore` هستند.
+
+## ۱۷.۲ خاموش شدن تمیز
+
+این را به `index.js` اضافه کن:
+
+```js
+for (const signal of ['SIGINT', 'SIGTERM']) {
+  process.once(signal, async () => {
+    await client.destroy();
+    process.exit(0);
+  });
+}
+```
+
+## ۱۷.۳ چک‌لیست امنیت و کیفیت
+
+- توکن فقط در `.env` است. اگر لو رفت، Reset کن.
+- فقط intent و permissionهای لازم را فعال کن و هیچ‌وقت `Administrator` نده.
+- ورودی کاربر را بررسی کن و در SQL فقط از `?` استفاده کن.
+- هر کار طولانی‌تر از ۳ ثانیه: `deferReply`.
+- از `discy.db` مرتب نسخه‌ی پشتیبان بگیر.
+- یک بات جدا برای تست داشته باش.
+- از ۲۵۰۰ سرور به بالا **Sharding** لازم است (`ShardingManager`).
+
+---
+
+# فصل ۱۸: روشن نگه داشتن ۲۴ ساعته
+
+روی یک سرور لینوکسی (VPS) پروژه را ببر و با **pm2** اجرا کن:
+
+```bash
+npm ci --omit=dev
+sudo npm install -g pm2
+pm2 start index.js --name discy --node-args="--env-file=.env"
+pm2 logs discy
+pm2 save
+pm2 startup
+```
+
+`pm2 startup` دستوری چاپ می‌کند که باید اجرایش کنی تا بعد از ریستارت سرور، بات خودکار بالا بیاید (روی توزیع‌های دارای systemd). `npm ci` دقیقاً نسخه‌های `package-lock.json` را نصب می‌کند.
+
+## 🏁 چالش آخر
+
+**سناریو:** مدیر Nova City دستور `/rank` می‌خواهد تا هر کس XP و لِول خودش را خصوصی ببیند.
+
+### 📄 `commands/rank.js`
+
+```js
+import { InteractionContextType, MessageFlags, SlashCommandBuilder } from 'discord.js';
+import { db } from '../db.js';
+
+export const data = new SlashCommandBuilder()
+  .setName('rank')
+  .setDescription('Show your level')
+  .setContexts(InteractionContextType.Guild);
+
+export async function execute(interaction) {
+  const row = db
+    .prepare('SELECT xp FROM levels WHERE guild_id = ? AND user_id = ?')
+    .get(interaction.guildId, interaction.user.id);
+  const xp = row?.xp ?? 0;
+
+  await interaction.reply({
+    content: `Level ${Math.floor(xp / 100)} with ${xp} XP.`,
+    flags: MessageFlags.Ephemeral,
+  });
+}
+```
+
+---
+
+## 🛠 اگر کار نکرد
+
+| مشکل | علت | راه حل |
+|---|---|---|
+| `TokenInvalid` | توکن غلط | `.env` |
+| `Used disallowed intents` | intent در پورتال خاموش است | فصل ۱۵ |
+| دستور دیده نمی‌شود | ثبت نشده | `deploy.js` و Reload |
+| `Missing Permissions` | اجازه یا ترتیب نقش | نقش بات را بالا ببر |
+| `Cannot find module` | مسیر `import` یا نصب | `./` و `../` را بررسی کن |
+| `No such built-in module: node:sqlite` | Node قدیمی | 22.13 به بالا |
+| صدا پخش نمی‌شود | ffmpeg نیست | فصل ۱۶ |
+| `The application did not respond` | بات خاموش یا کند | ترمینال را بخوان |
+
+**تمرین نهایی بدون جواب آماده:** دستور `/unwarn` با ورودی شماره‌ی هشدار (`DELETE FROM warnings WHERE id = ? AND guild_id = ?`). کدت را بفرست تا بررسی کنم.
+
+---
+
+# 📚 جلد دوم: دایره‌المعارف
+
+دوره را تمام کردی. این جلد **مرجع** است: هر وقت چیزی لازم شد، فصلش را باز کن. مثال‌ها فرض می‌کنند متغیرهایی مثل `client`، `guild`، `channel` و `member` از قبل وجود دارند.
+
+# فصل ۱۹: معماری، نصب و ساختار پروژه
+
+discord.js سه ستون دارد: **Client** (اتصال بات)، **Event** (خبرهای دیسکورد) و **Manager** (نگهدارنده‌ی cache و رابط API).
 
 ```bash
 npm init -y
@@ -80,13 +1674,6 @@ npm install discord.js
 # Voice support (FFmpeg must also be installed on your system)
 npm install @discordjs/voice @snazzah/davey opusscript
 ```
-
-> **Requirement:** use **Node.js 22.12 or newer**. The core library runs on older versions, but `@discordjs/voice` needs 22.12+.
-
-All examples use **ES modules** (`import`) and allow top-level `await`. Snippets assume that variables such as `client`, `guild`, `channel`, `member` and `interaction` already exist.
-
-### 1.2 Recommended project structure
-
 ```
 my-bot/
 ├── .env                  ← secrets (never commit this)
@@ -99,9 +1686,6 @@ my-bot/
     ├── events/
     └── utils/
 ```
-
-### 1.3 Minimal runnable bot
-
 ```js
 // src/index.js
 import { Client, Events, GatewayIntentBits } from 'discord.js';
@@ -125,50 +1709,32 @@ client.on(Events.MessageCreate, async (message) => {
 
 await client.login(process.env.DISCORD_TOKEN);
 ```
-
 ```bash
 node --env-file=.env src/index.js
 ```
 
----
+# فصل ۲۰: Intentها و Partialها
 
-## 2. Intents & Partials — The Complete Matrix
+Intent یعنی «کدام دسته از خبرها را بفرست». سه مورد ⭐ ممتازند و باید در پورتال هم روشن شوند.
 
-An **intent** tells Discord which groups of events your bot wants. `intents` is **required** when creating a `Client`.
+| Intent | خبرها |
+|---|---|
+| `Guilds` | سرور، کانال، نقش، thread |
+| `GuildMembers` ⭐ | ورود، خروج و تغییر اعضا |
+| `GuildModeration` | ban و audit log |
+| `GuildExpressions` | ایموجی، استیکر، soundboard |
+| `GuildIntegrations` / `GuildWebhooks` / `GuildInvites` | اتصال‌ها / وب‌هوک / دعوت‌نامه |
+| `GuildVoiceStates` | ورود و خروج voice |
+| `GuildPresences` ⭐ | وضعیت آنلاین و فعالیت |
+| `GuildMessages` / `DirectMessages` | پیام سرور / پیام خصوصی |
+| `GuildMessageReactions` / `DirectMessageReactions` | واکنش‌ها |
+| `GuildMessageTyping` / `DirectMessageTyping` | در حال تایپ |
+| `MessageContent` ⭐ | متن، فایل و embed پیام |
+| `GuildScheduledEvents` | رویدادهای زمان‌بندی‌شده |
+| `AutoModerationConfiguration` / `AutoModerationExecution` | تغییر قانون / اجرای قانون |
+| `GuildMessagePolls` / `DirectMessagePolls` | رأی نظرسنجی |
 
-### 2.1 Intent flags (`GatewayIntentBits`)
-
-| Intent | What it unlocks | Privileged? |
-|---|---|---|
-| `Guilds` | Servers, channels, roles, threads | No |
-| `GuildMembers` | Member join, update, leave | **Yes** |
-| `GuildModeration` | Bans, audit log entries | No |
-| `GuildExpressions` | Emojis, stickers, soundboard | No |
-| `GuildIntegrations` | Integration updates | No |
-| `GuildWebhooks` | Webhook updates | No |
-| `GuildInvites` | Invite create/delete | No |
-| `GuildVoiceStates` | Join, leave, mute in voice | No |
-| `GuildPresences` | Online status and activities | **Yes** |
-| `GuildMessages` | Messages in servers | No |
-| `GuildMessageReactions` | Reactions in servers | No |
-| `GuildMessageTyping` | Typing in servers | No |
-| `DirectMessages` | DMs | No |
-| `DirectMessageReactions` | DM reactions | No |
-| `DirectMessageTyping` | DM typing | No |
-| `MessageContent` | Text, embeds, attachments, components of messages | **Yes** |
-| `GuildScheduledEvents` | Scheduled events | No |
-| `AutoModerationConfiguration` | AutoMod rule changes | No |
-| `AutoModerationExecution` | AutoMod rule triggered | No |
-| `GuildMessagePolls` | Poll votes in servers | No |
-| `DirectMessagePolls` | Poll votes in DMs | No |
-
-> **Golden rule:** privileged intents must be switched **on** in the Developer Portal → your app → **Bot** → *Privileged Gateway Intents*, **and** listed in your code.
-
-Without `MessageContent` you still receive content for DMs, messages that mention your bot, and your bot's own messages.
-
-### 2.2 Partials
-
-By default discord.js ignores events about objects it has not cached (for example a reaction on an old message). **Partials** let those events through.
+**Partial** یعنی شیء ناقص. بدون آن، رویداد مربوط به چیزی که در cache نیست نادیده گرفته می‌شود.
 
 ```js
 import { Client, GatewayIntentBits, Partials } from 'discord.js';
@@ -179,38 +1745,23 @@ const client = new Client({
 });
 ```
 
-Available: `User`, `Channel`, `GuildMember`, `Message`, `Reaction`, `GuildScheduledEvent`, `ThreadMember`, `SoundboardSound`, `Poll`, `PollAnswer`. See §20.
+# فصل ۲۱: Client، Manager و Cache
 
----
-
-## 3. Client, Managers & Sharding Classes
-
-| Class | Purpose |
+| کلاس | کاربرد |
 |---|---|
-| `Client` | One gateway bot; prefix commands, slash commands, events |
-| `ShardManager` | Starts several shard **processes** |
-| `ShardClientUtil` | `client.shard`, communication between shards |
-| `REST` | HTTP only, no gateway (e.g. command deployment) |
-| `WebhookClient` | Use a webhook without a bot |
+| `Client` | بات متصل به Gateway |
+| `REST` | فقط درخواست HTTP |
+| `WebhookClient` | وب‌هوک بدون بات |
+| `ShardingManager` | اجرای چند پردازه |
 
-discord.js has no built-in prefix-command framework: you read `message.content` yourself. Slash commands are the recommended way.
-
-### 3.1 Key `Client` members
-
-| Member | Purpose |
+| عضو Client | معنی |
 |---|---|
-| `client.user` | The bot user |
-| `client.application` | The application (commands, emojis) |
-| `client.guilds` / `channels` / `users` | Managers |
-| `client.ws.ping` | Gateway latency in ms |
-| `client.uptime` | Milliseconds since ready |
-| `client.isReady()` | Ready state |
-| `await client.login(token)` | Connect |
-| `await client.destroy()` | Disconnect |
+| `user`, `application` | حساب و اپلیکیشن بات |
+| `guilds`, `channels`, `users` | Managerها |
+| `ws.ping`, `uptime`, `isReady()` | تأخیر، مدت روشن بودن، آمادگی |
+| `login()`, `destroy()` | وصل و قطع |
 
-### 3.2 Cache vs. fetch
-
-This is the most important pattern in discord.js.
+`cache` حافظه‌ی محلی و فوری است (ممکن است `undefined` بدهد). `fetch` اگر لازم باشد از API می‌پرسد و `await` می‌خواهد.
 
 ```js
 const cached = client.channels.cache.get(channelId);    // instant, may be undefined
@@ -218,7 +1769,7 @@ const fresh = await client.channels.fetch(channelId);   // cache first, then API
 const forced = await client.users.fetch(userId, { force: true }); // always API
 ```
 
-`cache` is a `Collection`: a JavaScript `Map` with extras.
+`Collection` همان `Map` است با متدهای `filter`، `find`، `map`، `some`، `reduce`، `first` و `random`.
 
 ```js
 const bots = guild.members.cache.filter((member) => member.user.bot);
@@ -226,24 +1777,16 @@ const admin = guild.roles.cache.find((role) => role.name === 'Admin');
 const names = guild.channels.cache.map((c) => c.name);
 ```
 
----
+# فصل ۲۲: Application، Team و OAuth2
 
-# Part II — Core API
-
-## 4. Application, Teams & OAuth2
-
-| Class | Key members |
-|---|---|
-| `ClientApplication` | `id`, `name`, `description`, `owner`, `flags`, `commands`, `emojis` |
-| `Team` | `id`, `name`, `ownerId`, `members` |
-| `TeamMember` | `user`, `membershipState`, `role` |
+`ClientApplication` شناسنامه‌ی بات است: `name`، `description`، `owner`، `commands`، `emojis`. اگر مالک یک تیم باشد، `owner` از نوع `Team` با `members` است.
 
 ```js
 const app = await client.application.fetch();
 console.log(app.name, app.owner);
 ```
 
-Generate an invite link:
+ساخت لینک دعوت با scope و permission:
 
 ```js
 import { OAuth2Scopes, PermissionFlagsBits } from 'discord.js';
@@ -254,129 +1797,69 @@ const url = client.generateInvite({
 });
 ```
 
----
+# فصل ۲۳: Guild (سرور)
 
-## 5. Guild — Properties & Methods
-
-A **Guild** is a Discord server.
-
-### 5.1 Properties
-
-| Property | Type / meaning |
+| مشخصه | معنی |
 |---|---|
-| `id`, `name`, `description` | Basics |
-| `ownerId` | Owner's user ID |
-| `memberCount` | Total members |
-| `createdAt` | `Date` |
-| `premiumTier`, `premiumSubscriptionCount` | Boost level and count |
-| `verificationLevel`, `explicitContentFilter`, `mfaLevel` | Safety settings |
-| `features` | Array of feature flags |
-| `vanityURLCode` | Vanity invite or `null` |
-| `afkChannel`, `systemChannel`, `rulesChannel`, `publicUpdatesChannel` | Special channels |
-| `preferredLocale` | Server language |
+| `id`, `name`, `description`, `ownerId` | پایه |
+| `memberCount`, `createdAt` | تعداد اعضا، تاریخ ساخت |
+| `premiumTier`, `premiumSubscriptionCount` | سطح و تعداد boost |
+| `verificationLevel`, `explicitContentFilter`, `mfaLevel` | امنیت |
+| `systemChannel`, `rulesChannel`, `afkChannel` | کانال‌های ویژه |
+| `features`, `preferredLocale`, `vanityURLCode` | قابلیت‌ها، زبان، لینک اختصاصی |
 
-### 5.2 Managers
-
-| Manager | Holds |
+| Manager | محتوا |
 |---|---|
-| `guild.members` | Members (`members.me` is the bot) |
-| `guild.channels` | Channels |
-| `guild.roles` | Roles (`roles.everyone`) |
-| `guild.emojis`, `guild.stickers` | Expressions |
-| `guild.bans`, `guild.invites` | Moderation and invites |
-| `guild.scheduledEvents`, `guild.stageInstances` | Events |
-| `guild.autoModerationRules` | AutoMod |
-| `guild.voiceStates` | Who is in voice |
+| `members`, `roles`, `channels` | اعضا، نقش‌ها، کانال‌ها |
+| `bans`, `invites` | بن‌ها، دعوت‌ها |
+| `emojis`, `stickers` | ایموجی و استیکر |
+| `scheduledEvents`, `stageInstances`, `autoModerationRules` | رویداد، stage، AutoMod |
 
-### 5.3 Methods
-
-| Method | Description |
+| متد | کار |
 |---|---|
-| `await guild.edit(options)` | Edit settings |
-| `await guild.fetchOwner()` | Owner as `GuildMember` |
-| `await guild.members.fetch()` | All members (needs `GuildMembers`) |
-| `await guild.members.search({ query, limit })` | Search by name |
-| `await guild.members.ban(user, options)` | Ban, even if not a member |
-| `await guild.members.unban(userId)` | Unban |
-| `await guild.members.prune({ days })` | Remove inactive members |
-| `await guild.bans.fetch()` | Ban list |
-| `await guild.channels.create(options)` | Create any channel type |
-| `await guild.roles.create(options)` | Create a role |
-| `await guild.fetchAuditLogs(options)` | Audit log |
-| `await guild.fetchWebhooks()` | Webhooks |
-| `await guild.leave()` | Bot leaves |
-| `guild.iconURL({ size: 512 })`, `guild.bannerURL()` | Image URLs |
+| `edit()`, `leave()` | ویرایش، خروج بات |
+| `fetchOwner()` | مالک |
+| `members.fetch()`, `members.search()` | گرفتن و جستجوی اعضا |
+| `members.ban()`, `unban()`, `prune()` | بن، رفع بن، پاکسازی غیرفعال‌ها |
+| `channels.create()`, `roles.create()` | ساخت |
+| `fetchAuditLogs()`, `fetchWebhooks()` | گزارش‌ها، وب‌هوک‌ها |
+| `iconURL()`, `bannerURL()` | تصاویر |
 
----
+# فصل ۲۴: User و GuildMember
 
-## 6. GuildMember & User
+`User` حساب سراسری است و `GuildMember` همان فرد داخل یک سرور. از member با `member.user` به User می‌رسی.
 
-A **User** is the global account. A **GuildMember** is that account inside one server. Unlike in some libraries, `GuildMember` does **not** inherit from `User`; use `member.user`.
-
-### 6.1 `User`
-
-| Member | Description |
+| User | معنی |
 |---|---|
-| `id`, `username`, `globalName`, `displayName` | Identity |
-| `tag`, `discriminator` | Legacy tag |
-| `bot`, `system` | Account kind |
-| `createdAt` | `Date` |
-| `accentColor` | Needs a forced fetch |
-| `displayAvatarURL()`, `bannerURL()` | Images |
-| `await user.send(options)` | DM |
-| `await user.createDM()` | DM channel |
+| `id`, `username`, `globalName`, `displayName` | هویت |
+| `bot`, `createdAt` | بات بودن، تاریخ ساخت |
+| `displayAvatarURL()`, `send()` | عکس، پیام خصوصی |
 
-### 6.2 `GuildMember`
-
-| Property | Description |
+| GuildMember | معنی |
 |---|---|
-| `user`, `guild` | Parents |
-| `nickname`, `displayName` | Names |
-| `roles.cache`, `roles.highest` | Roles (includes `@everyone`) |
-| `permissions` | Server-wide permissions |
-| `presence` | Needs `GuildPresences`; may be `null` |
-| `voice` | `VoiceState` |
-| `joinedAt`, `premiumSince` | Dates |
-| `communicationDisabledUntil` | Timeout end |
-| `manageable`, `kickable`, `bannable`, `moderatable` | Can the bot act on this member? |
+| `nickname`, `joinedAt`, `premiumSince` | نام مستعار، ورود، boost |
+| `roles.cache`, `roles.highest`, `permissions` | نقش و اجازه |
+| `voice`, `presence` | وضعیت صدا و آنلاین |
+| `manageable`, `kickable`, `bannable`, `moderatable` | آیا بات زورش می‌رسد؟ |
+| `setNickname()`, `edit()` | تغییر |
+| `kick()`, `ban()`, `timeout()` | مدیریت |
+| `roles.add()`, `roles.remove()` | دادن و گرفتن نقش |
+| `voice.setChannel()`, `setMute()`, `setDeaf()` | کنترل voice |
 
-| Method | Description |
+# فصل ۲۵: کانال‌ها
+
+| `ChannelType` | نوع |
 |---|---|
-| `await member.edit(options)` | Edit several things |
-| `await member.setNickname(nick, reason)` | Rename |
-| `await member.kick(reason)` | Kick |
-| `await member.ban({ reason, deleteMessageSeconds })` | Ban |
-| `await member.timeout(ms, reason)` | Timeout (max 28 days) |
-| `await member.roles.add(role)` / `remove(role)` | Roles |
-| `await member.voice.setChannel(channel)` | Move or disconnect (`null`) |
-| `await member.voice.setMute(true)` / `setDeaf(true)` | Server mute / deafen |
-| `member.permissionsIn(channel)` | Channel permissions |
-| `member.isCommunicationDisabled()` | Timed out? |
+| `GuildText`, `GuildAnnouncement` | متنی، اعلانات |
+| `GuildVoice`, `GuildStageVoice` | صوتی، stage |
+| `GuildCategory` | دسته |
+| `GuildForum`, `GuildMedia` | انجمن، رسانه |
+| `PublicThread`, `PrivateThread`, `AnnouncementThread` | threadها |
+| `DM`, `GroupDM`, `GuildDirectory` | خصوصی، گروهی، فهرست |
 
----
+بررسی نوع: `isTextBased()`، `isVoiceBased()`، `isThread()`، `isSendable()`.
 
-## 7. Channels — Text, Voice, Category, Thread, Forum, Stage
-
-### 7.1 `ChannelType` enum
-
-| `ChannelType` | Class |
-|---|---|
-| `GuildText` | `TextChannel` |
-| `GuildAnnouncement` | `NewsChannel` |
-| `GuildVoice` | `VoiceChannel` |
-| `GuildStageVoice` | `StageChannel` |
-| `GuildCategory` | `CategoryChannel` |
-| `GuildForum` | `ForumChannel` |
-| `GuildMedia` | `MediaChannel` |
-| `PublicThread`, `PrivateThread` | `ThreadChannel` |
-| `AnnouncementThread` | `ThreadChannel` |
-| `DM` | `DMChannel` |
-| `GroupDM` | `PartialGroupDMChannel` |
-| `GuildDirectory` | `DirectoryChannel` |
-
-Check types with `channel.type === ChannelType.GuildText`, `channel.isTextBased()`, `channel.isVoiceBased()`, `channel.isThread()` or `channel.isSendable()`.
-
-### 7.2 Text channels
+**کانال متنی:** ساخت، ارسال، خواندن تاریخچه و حذف گروهی (فقط پیام‌های جوان‌تر از ۱۴ روز).
 
 ```js
 import { ChannelType } from 'discord.js';
@@ -395,21 +1878,9 @@ await channel.setTopic('New topic');
 await channel.delete('No longer needed');
 ```
 
-### 7.3 Voice channels
+**Voice:** `members`، `joinable`، `speakable`، `setBitrate()`، `setUserLimit()`، `setRTCRegion()`.
 
-| Member | Description |
-|---|---|
-| `channel.members` | Members currently connected |
-| `channel.joinable`, `channel.speakable` | Can the bot join / speak? |
-| `await channel.setBitrate(96000)` | Audio quality |
-| `await channel.setUserLimit(5)` | Member limit |
-| `await channel.setRTCRegion(null)` | Automatic region |
-
-Connecting is done with `@discordjs/voice` (§18).
-
-### 7.4 Stage channels
-
-A stage has **speakers** and an **audience**. A `StageInstance` is the live session inside the channel.
+**Stage:** سخنران و شنونده دارد. `StageInstance` جلسه‌ی زنده‌ی آن است.
 
 ```js
 import { StageInstancePrivacyLevel } from 'discord.js';
@@ -427,9 +1898,7 @@ await guild.members.me.voice.setRequestToSpeak(true);
 await stage.delete();
 ```
 
-### 7.5 Forum channels
-
-Every post in a forum is a **thread**. You cannot call `send()` on a forum.
+**Forum:** هر پست یک thread است و پیام اول اجباری است. `send()` ندارد.
 
 ```js
 const post = await forum.threads.create({
@@ -440,9 +1909,7 @@ const post = await forum.threads.create({
 console.log(`${post}`);
 ```
 
-Useful properties: `availableTags`, `defaultForumLayout`, `defaultSortOrder`, `defaultReactionEmoji`.
-
-### 7.6 Threads
+**Thread:** گفتگوی فرعی که بعد از مدتی بایگانی می‌شود. متدهای دیگر: `fetchStarterMessage()`، `threads.fetchActive()`، `threads.fetchArchived()`.
 
 ```js
 import { ChannelType, ThreadAutoArchiveDuration } from 'discord.js';
@@ -459,45 +1926,25 @@ await thread.setLocked(true);
 await thread.setArchived(true);
 ```
 
-Also: `thread.parent`, `thread.ownerId`, `thread.fetchStarterMessage()`, `channel.threads.fetchActive()`, `channel.threads.fetchArchived()`.
+# فصل ۲۶: Message، فایل، Reaction و Poll
 
----
-
-## 8. Message, Attachment, Reaction & Poll
-
-### 8.1 `Message` properties
-
-| Property | Description |
+| مشخصه‌ی پیام | معنی |
 |---|---|
-| `id`, `content`, `cleanContent` | Basics |
-| `author`, `member` | Sender |
-| `channel`, `guild` | Location (`guild` is `null` in DMs) |
-| `attachments`, `embeds`, `stickers`, `components` | Extra content |
-| `mentions.users`, `mentions.roles`, `mentions.channels` | Mentions |
-| `reactions.cache` | Reactions |
-| `pinned`, `tts`, `system` | Flags |
-| `type`, `flags` | `MessageType`, `MessageFlagsBitField` |
-| `createdAt`, `editedAt`, `url` | Time and link |
-| `reference` | Reply or forward target |
-| `poll`, `webhookId`, `applicationId` | Source and poll |
-| `editable`, `deletable`, `pinnable` | What the bot may do |
+| `content`, `cleanContent` | متن خام و خوانا |
+| `author`, `member`, `channel`, `guild` | چه کسی و کجا |
+| `attachments`, `embeds`, `stickers`, `components` | ضمیمه‌ها |
+| `mentions`, `reactions`, `reference`, `poll` | اشاره، واکنش، پاسخ، نظرسنجی |
+| `createdAt`, `editedAt`, `url`, `pinned` | زمان، لینک، پین |
+| `editable`, `deletable`, `pinnable` | اجازه‌ی بات |
 
-### 8.2 `Message` methods
-
-| Method | Description |
+| متد | کار |
 |---|---|
-| `await message.reply(options)` | Reply |
-| `await message.edit(options)` | Edit (own messages) |
-| `await message.delete()` | Delete |
-| `await message.react('👍')` | Add reaction |
-| `await message.reactions.removeAll()` | Clear reactions |
-| `await message.pin()` / `unpin()` | Pins (needs Pin Messages permission) |
-| `await message.forward(channel)` | Forward |
-| `await message.crosspost()` | Publish announcement |
-| `await message.startThread({ name })` | Thread from message |
-| `await message.fetch()` | Refresh |
+| `reply()`, `edit()`, `delete()` | پاسخ، ویرایش، حذف |
+| `react()`, `reactions.removeAll()` | واکنش |
+| `pin()`, `unpin()` | پین |
+| `forward()`, `crosspost()`, `startThread()`, `fetch()` | فوروارد، انتشار، thread، به‌روزرسانی |
 
-### 8.3 Attachments and files
+ارسال و دریافت فایل:
 
 ```js
 import { AttachmentBuilder } from 'discord.js';
@@ -511,16 +1958,7 @@ for (const attachment of message.attachments.values()) {
 }
 ```
 
-### 8.4 Reactions
-
-| Member | Description |
-|---|---|
-| `reaction.emoji`, `reaction.count`, `reaction.me` | Data |
-| `await reaction.users.fetch()` | Who reacted |
-| `await reaction.users.remove(userId)` | Remove one user |
-| `await reaction.remove()` | Remove this emoji |
-
-Collect reactions:
+منتظر واکنش ماندن (نیازمند intent واکنش):
 
 ```js
 const collected = await message.awaitReactions({
@@ -530,7 +1968,7 @@ const collected = await message.awaitReactions({
 });
 ```
 
-### 8.5 Polls
+نظرسنجی؛ `duration` بر حسب ساعت است:
 
 ```js
 await channel.send({
@@ -546,43 +1984,17 @@ await channel.send({
 await message.poll.end();
 ```
 
----
+# فصل ۲۷: مرجع Embed
 
-## 9. Embeds — Complete Reference
-
-### 9.1 Limits
-
-| Part | Limit |
+| بخش | سقف |
 |---|---|
-| Title | **256** |
-| Description | **4096** |
-| Fields | **25** |
-| Field name / value | **256** / **1024** |
-| Footer text | **2048** |
-| Author name | **256** |
-| All text in all embeds of one message | **6000** |
-| Embeds per message | **10** |
+| title / description | ۲۵۶ / ۴۰۹۶ |
+| fields | ۲۵ |
+| نام / مقدار field | ۲۵۶ / ۱۰۲۴ |
+| footer / author | ۲۰۴۸ / ۲۵۶ |
+| مجموع متن / تعداد embed در پیام | ۶۰۰۰ / ۱۰ |
 
-### 9.2 `EmbedBuilder` methods
-
-| Method | Effect |
-|---|---|
-| `setTitle()`, `setDescription()`, `setURL()` | Main text |
-| `setColor()`, `setTimestamp()` | Style |
-| `setAuthor({ name, iconURL, url })` | Author block |
-| `setFooter({ text, iconURL })` | Footer |
-| `setThumbnail(url)`, `setImage(url)` | Images |
-| `addFields(...)`, `setFields(...)`, `spliceFields(...)` | Fields |
-| `EmbedBuilder.from(embed)` | Copy a received embed |
-| `toJSON()` | Raw data |
-
-### 9.3 `Colors` presets
-
-`Default`, `White`, `Aqua`, `Green`, `Blue`, `Yellow`, `Purple`, `LuminousVividPink`, `Fuchsia`, `Gold`, `Orange`, `Red`, `Grey`, `Navy`, `DarkAqua`, `DarkGreen`, `DarkBlue`, `DarkPurple`, `DarkVividPink`, `DarkGold`, `DarkOrange`, `DarkRed`, `DarkGrey`, `DarkerGrey`, `LightGrey`, `DarkNavy`, `Blurple`, `Greyple`, `DarkButNotBlack`, `NotQuiteBlack`
-
-Custom colours: `0xff5733`, `'#FF5733'` or `[255, 87, 51]`.
-
-### 9.4 Complete example
+متدها: `setTitle`، `setDescription`، `setURL`، `setColor`، `setTimestamp`، `setAuthor`، `setFooter`، `setThumbnail`، `setImage`، `addFields`، `setFields`، `spliceFields`، `EmbedBuilder.from`.
 
 ```js
 import { Colors, EmbedBuilder } from 'discord.js';
@@ -604,22 +2016,16 @@ const embed = new EmbedBuilder()
 await channel.send({ embeds: [embed] });
 ```
 
----
+# فصل ۲۸: کامپوننت‌ها (دکمه، منو، Modal، V2)
 
-## 10. UI Components — Buttons, Selects, Modals & Components V2
+| `ButtonStyle` | کاربرد |
+|---|---|
+| `Primary` / `Secondary` | اصلی / فرعی |
+| `Success` / `Danger` | تأیید / خطرناک |
+| `Link` | باز کردن آدرس، بدون interaction |
+| `Premium` | خرید |
 
-### 10.1 `ButtonStyle`
-
-| Style | Look | Use |
-|---|---|---|
-| `Primary` | Blurple | Main action |
-| `Secondary` | Grey | Other action |
-| `Success` | Green | Confirm |
-| `Danger` | Red | Destructive |
-| `Link` | Grey with arrow | Opens a URL, sends no interaction |
-| `Premium` | Purchase button | Needs `setSKUId()` |
-
-### 10.2 Buttons
+دکمه با انتظار برای کلیک همان کاربر:
 
 ```js
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, ComponentType, MessageFlags } from 'discord.js';
@@ -642,17 +2048,7 @@ try {
 }
 ```
 
-Other methods: `setEmoji()`, `setDisabled()`. A `customId` is at most 100 characters.
-
-### 10.3 Select menus
-
-| Builder | Picks |
-|---|---|
-| `StringSelectMenuBuilder` | Your own options (max 25) |
-| `UserSelectMenuBuilder` | Users |
-| `RoleSelectMenuBuilder` | Roles |
-| `ChannelSelectMenuBuilder` | Channels |
-| `MentionableSelectMenuBuilder` | Users and roles |
+انواع منو: `StringSelectMenuBuilder`، `UserSelectMenuBuilder`، `RoleSelectMenuBuilder`، `ChannelSelectMenuBuilder`، `MentionableSelectMenuBuilder`.
 
 ```js
 import { ActionRowBuilder, StringSelectMenuBuilder, StringSelectMenuOptionBuilder } from 'discord.js';
@@ -671,20 +2067,9 @@ await channel.send({ components: [new ActionRowBuilder().addComponents(menu)] })
 // In InteractionCreate: interaction.values[0]
 ```
 
-### 10.4 Layout rules
+**قانون چیدمان:** حداکثر ۵ ردیف؛ هر ردیف ۵ دکمه یا ۱ منو. `customId` تا ۱۰۰ کاراکتر.
 
-- A classic message holds up to **5 action rows**.
-- A row holds **up to 5 buttons** or **1 select menu**.
-- Collectors stop after `time` milliseconds. For permanent buttons, handle them in `InteractionCreate` by `customId`.
-
-### 10.5 Modals
-
-| `TextInputStyle` | Meaning |
-|---|---|
-| `Short` | One line |
-| `Paragraph` | Several lines |
-
-Inputs are wrapped in a `LabelBuilder`, which holds the visible label.
+**Modal:** فرم پاپ‌آپ. استایل ورودی `Short` یا `Paragraph` است.
 
 ```js
 import { LabelBuilder, MessageFlags, ModalBuilder, TextInputBuilder, TextInputStyle } from 'discord.js';
@@ -713,11 +2098,7 @@ if (submit) {
 }
 ```
 
-A label can also hold select menus, a file upload, checkboxes or a radio group.
-
-### 10.6 Components V2
-
-Layout components replace embeds and plain content. Set the `IsComponentsV2` flag; `content`, `embeds`, `poll` and `stickers` then cannot be used.
+**Components V2:** چیدمان جدید؛ همراه آن `content` و `embeds` قابل استفاده نیست.
 
 ```js
 import { ContainerBuilder, MessageFlags, SeparatorBuilder, TextDisplayBuilder } from 'discord.js';
@@ -731,17 +2112,9 @@ const container = new ContainerBuilder()
 await channel.send({ components: [container], flags: MessageFlags.IsComponentsV2 });
 ```
 
-Other builders: `SectionBuilder`, `ThumbnailBuilder`, `MediaGalleryBuilder`, `FileBuilder`.
+# فصل ۲۹: Application Commandها
 
----
-
-# Part III — Advanced API
-
-## 11. Application Commands
-
-Using them takes **two steps**: **register** the command with Discord, then **respond** when someone uses it.
-
-### 11.1 Slash command
+دو مرحله: **ثبت** تعریف دستور و **پاسخ** به آن.
 
 ```js
 import { SlashCommandBuilder } from 'discord.js';
@@ -757,7 +2130,7 @@ export async function execute(interaction) {
 }
 ```
 
-### 11.2 Context-menu commands
+دستور راست‌کلیک روی پیام یا کاربر:
 
 ```js
 import { ApplicationCommandType, ContextMenuCommandBuilder, MessageFlags } from 'discord.js';
@@ -772,24 +2145,15 @@ export async function execute(interaction) {
 }
 ```
 
-### 11.3 Option types
-
-| Builder method | Read with |
+| ورودی | خواندن |
 |---|---|
-| `addStringOption` | `options.getString()` |
-| `addIntegerOption` | `options.getInteger()` |
-| `addNumberOption` | `options.getNumber()` |
-| `addBooleanOption` | `options.getBoolean()` |
-| `addUserOption` | `options.getUser()` / `getMember()` |
-| `addChannelOption` | `options.getChannel()` |
-| `addRoleOption` | `options.getRole()` |
-| `addMentionableOption` | `options.getMentionable()` |
-| `addAttachmentOption` | `options.getAttachment()` |
-| `addSubcommand`, `addSubcommandGroup` | `options.getSubcommand()` |
+| `addStringOption` / `addIntegerOption` / `addNumberOption` | `getString` / `getInteger` / `getNumber` |
+| `addBooleanOption` / `addUserOption` | `getBoolean` / `getUser`, `getMember` |
+| `addChannelOption` / `addRoleOption` | `getChannel` / `getRole` |
+| `addMentionableOption` / `addAttachmentOption` | `getMentionable` / `getAttachment` |
+| `addSubcommand` | `getSubcommand` |
 
-Limits and choices: `addChoices()`, `setMinValue()`, `setMaxValue()`, `setMinLength()`, `setMaxLength()`, `addChannelTypes()`.
-
-### Autocomplete
+**Autocomplete:** پیشنهاد زنده هنگام تایپ (حداکثر ۲۵). در `InteractionCreate` باید `isAutocomplete()` را هم هندل کنی.
 
 ```js
 import { SlashCommandBuilder } from 'discord.js';
@@ -813,7 +2177,7 @@ export async function execute(interaction) {
 }
 ```
 
-### 11.4 Permissions and cooldowns
+اجازه و محل اجرا:
 
 ```js
 import { Collection, InteractionContextType, PermissionFlagsBits, SlashCommandBuilder } from 'discord.js';
@@ -825,7 +2189,7 @@ export const data = new SlashCommandBuilder()
   .setContexts(InteractionContextType.Guild);
 ```
 
-discord.js has no cooldown decorator. Write one with a `Collection`:
+Cooldown دستی:
 
 ```js
 const cooldowns = new Collection();
@@ -838,7 +2202,7 @@ export function secondsLeft(key, seconds) {
 }
 ```
 
-### 11.5 Registering (deploying)
+ثبت سراسری یا مخصوص یک سرور:
 
 ```js
 // src/deploy.js
@@ -855,50 +2219,19 @@ await rest.put(Routes.applicationGuildCommands(CLIENT_ID, GUILD_ID), { body: [gr
 // await rest.put(Routes.applicationCommands(CLIENT_ID), { body: [greet.toJSON()] });
 ```
 
-> Run this only when a command's **definition** changes, not on every startup. `put` **replaces** the whole list.
+# فصل ۳۰: Interaction
 
----
-
-## 12. Interactions — Reply, Defer & Follow-up
-
-Slash commands, buttons, selects and modals all arrive as one event: `Events.InteractionCreate`.
-
-### 12.1 Type guards and properties
-
-| Guard | True for |
+| تشخیص | نوع |
 |---|---|
-| `isChatInputCommand()` | Slash command |
-| `isContextMenuCommand()` | Context menu |
-| `isAutocomplete()` | Autocomplete |
-| `isButton()` | Button |
-| `isAnySelectMenu()` | Any select menu |
-| `isModalSubmit()` | Modal |
+| `isChatInputCommand()`, `isContextMenuCommand()`, `isAutocomplete()` | دستورها |
+| `isButton()`, `isAnySelectMenu()`, `isModalSubmit()` | کامپوننت‌ها |
 
-| Property | Description |
+| متد | کار |
 |---|---|
-| `id`, `token`, `type` | Identity |
-| `user`, `member` | Who |
-| `guild`, `guildId`, `channel`, `channelId` | Where |
-| `commandName`, `options` | Commands |
-| `customId`, `message`, `values` | Components |
-| `locale`, `guildLocale` | Languages |
-| `appPermissions`, `memberPermissions` | Permissions |
-| `replied`, `deferred` | Response state |
-
-### 12.2 Response methods
-
-| Method | What it does |
-|---|---|
-| `reply(options)` | First answer |
-| `deferReply(options)` | Shows "thinking..." |
-| `editReply(options)` | Edit the answer |
-| `followUp(options)` | Extra message |
-| `fetchReply()` / `deleteReply()` | Read / delete |
-| `update(options)` | Components: edit their message |
-| `deferUpdate()` | Components: acknowledge silently |
-| `showModal(modal)` | Open a modal (must be the first response) |
-
-### 12.3 Slow work
+| `reply`, `deferReply`, `editReply`, `followUp` | پاسخ، «در حال فکر»، ویرایش، پیام بعدی |
+| `fetchReply`, `deleteReply` | خواندن و حذف |
+| `update`, `deferUpdate` | تغییر پیام کامپوننت |
+| `showModal` | باز کردن فرم؛ باید اولین پاسخ باشد |
 
 ```js
 import { MessageFlags } from 'discord.js';
@@ -909,11 +2242,7 @@ await interaction.editReply('Done!');
 await interaction.followUp({ content: 'One more thing.', flags: MessageFlags.Ephemeral });
 ```
 
-### 12.4 Timing
-
-The interaction token lasts **15 minutes**. After that, `editReply()` and `followUp()` fail. To edit a public message later, keep its ID and use `channel.messages.edit(id, options)`.
-
-### 12.5 Lifecycle
+مهلت پاسخ اول **۳ ثانیه** و عمر توکن **۱۵ دقیقه** است.
 
 ```
 User uses a command or component
@@ -928,26 +2257,16 @@ editReply() / followUp()              ← within 15 minutes
 channel.messages.edit()               ← later, non-ephemeral messages only
 ```
 
----
+# فصل ۳۱: Permission، Role، Timeout و Audit Log
 
-## 13. Permissions, Roles, Timeouts & Audit Logs
-
-### 13.1 `PermissionFlagsBits`
-
-| Flag | Allows |
+| Flag | اجازه |
 |---|---|
-| `Administrator` | Everything |
-| `ViewChannel` | See channels |
-| `ManageGuild`, `ManageChannels`, `ManageRoles` | Management |
-| `KickMembers`, `BanMembers`, `ModerateMembers` | Moderation |
-| `ManageMessages`, `PinMessages` | Moderate and pin |
-| `SendMessages`, `SendMessagesInThreads` | Speak |
-| `EmbedLinks`, `AttachFiles`, `ReadMessageHistory` | Content |
-| `MentionEveryone` | @everyone |
-| `ViewAuditLog` | Audit log |
-| `UseApplicationCommands` | Slash commands |
-| `CreatePublicThreads`, `CreatePrivateThreads`, `ManageThreads` | Threads |
-| `Connect`, `Speak`, `MuteMembers`, `MoveMembers` | Voice |
+| `Administrator` | همه‌چیز |
+| `ViewChannel`, `SendMessages`, `ReadMessageHistory` | دیدن، نوشتن، تاریخچه |
+| `ManageGuild`, `ManageChannels`, `ManageRoles` | مدیریت |
+| `KickMembers`, `BanMembers`, `ModerateMembers` | اخراج، بن، timeout |
+| `ManageMessages`, `PinMessages` | مدیریت و پین پیام |
+| `Connect`, `Speak`, `MoveMembers` | voice |
 
 ```js
 import { PermissionFlagsBits } from 'discord.js';
@@ -958,7 +2277,7 @@ channel.permissionsFor(member)?.has(PermissionFlagsBits.AttachFiles);
 await channel.permissionOverwrites.edit(guild.roles.everyone, { SendMessages: false });
 ```
 
-### Roles
+**نقش‌ها:** بات فقط نقش‌های پایین‌تر از بالاترین نقش خودش را مدیریت می‌کند.
 
 ```js
 const role = await guild.roles.create({
@@ -971,16 +2290,14 @@ await member.roles.add(role);
 await role.setHoist(true);
 ```
 
-> A bot can only manage roles **below its own highest role**.
-
-### 13.2 Timeouts
+**Timeout** حداکثر ۲۸ روز است.
 
 ```js
 await member.timeout(60 * 60 * 1000, 'Spamming'); // 1 hour
 await member.timeout(null);                       // remove
 ```
 
-### 13.3 Audit logs
+**Audit log:** چه کسی چه کاری کرد.
 
 ```js
 import { AuditLogEvent, Events } from 'discord.js';
@@ -996,30 +2313,23 @@ client.on(Events.GuildAuditLogEntryCreate, (entry, fromGuild) => {
 });
 ```
 
----
+# فصل ۳۲: AutoMod
 
-## 14. AutoMod — Rules, Triggers & Actions
+سه جزء دارد: **Rule** (قانون)، **Trigger** (چه چیزی) و **Action** (چه کاری).
 
-### 14.1 Trigger types
-
-| `AutoModerationRuleTriggerType` | Detects | Metadata |
-|---|---|---|
-| `Keyword` | Words and regex | `keywordFilter`, `regexPatterns`, `allowList` |
-| `Spam` | Spam | none |
-| `KeywordPreset` | Discord's word lists | `presets`, `allowList` |
-| `MentionSpam` | Too many mentions | `mentionTotalLimit`, `mentionRaidProtectionEnabled` |
-| `MemberProfile` | Names and profiles | `keywordFilter`, `regexPatterns`, `allowList` |
-
-### 14.2 Action types
-
-| `AutoModerationActionType` | Needs |
+| Trigger | تشخیص |
 |---|---|
-| `BlockMessage` | optional `customMessage` |
-| `SendAlertMessage` | `channel` |
-| `Timeout` | `durationSeconds` |
-| `BlockMemberInteraction` | for profile rules |
+| `Keyword` | کلمه و regex |
+| `KeywordPreset` | فهرست آماده‌ی دیسکورد |
+| `Spam`, `MentionSpam` | اسپم، mention زیاد |
+| `MemberProfile` | نام و پروفایل |
 
-### 14.3 Create a rule
+| Action | کار |
+|---|---|
+| `BlockMessage` | مسدود کردن پیام |
+| `SendAlertMessage` | هشدار به کانال |
+| `Timeout` | سکوت موقت |
+| `BlockMemberInteraction` | محدود کردن تعامل |
 
 ```js
 import {
@@ -1040,17 +2350,11 @@ const rule = await guild.autoModerationRules.create({
   enabled: true,
 });
 ```
-
-### 14.4 Edit and delete
-
 ```js
 await rule.setName('No invites v2');
 await rule.setEnabled(false);
 await rule.delete('Policy change');
 ```
-
-### 14.5 Events
-
 ```js
 import { Events } from 'discord.js';
 
@@ -1059,17 +2363,9 @@ client.on(Events.AutoModerationActionExecution, (execution) => {
 });
 ```
 
-Rule changes: `AutoModerationRuleCreate`, `AutoModerationRuleUpdate`, `AutoModerationRuleDelete`.
+# فصل ۳۳: Scheduled Events
 
----
-
-## 15. Scheduled Events
-
-### 15.1 Properties
-
-`id`, `guildId`, `channelId`, `creatorId`, `name`, `description`, `scheduledStartAt`, `scheduledEndAt`, `status`, `entityType`, `entityMetadata`, `userCount`, `url`.
-
-### 15.2 Create
+سه نوع: voice، stage و external. نوع external مکان و زمان پایان می‌خواهد. مشخصه‌ها: `name`، `description`، `scheduledStartAt`، `status`، `entityType`، `userCount`، `url`.
 
 ```js
 import { GuildScheduledEventEntityType, GuildScheduledEventPrivacyLevel } from 'discord.js';
@@ -1093,9 +2389,6 @@ const hangout = await guild.scheduledEvents.create({
   channel: voiceChannel,
 });
 ```
-
-### 15.3 Manage
-
 ```js
 import { GuildScheduledEventStatus } from 'discord.js';
 
@@ -1106,21 +2399,9 @@ const subscribers = await event.fetchSubscribers();
 await event.delete();
 ```
 
-### 15.4 Events
+# فصل ۳۴: Sticker، Emoji و Integration
 
-`GuildScheduledEventCreate`, `GuildScheduledEventUpdate`, `GuildScheduledEventDelete`, `GuildScheduledEventUserAdd`, `GuildScheduledEventUserRemove`. Intent: `GuildScheduledEvents`.
-
----
-
-## 16. Stickers, Emojis & Integrations
-
-| Class | Purpose |
-|---|---|
-| `Sticker` | A sticker |
-| `StickerPack` | Official pack |
-| `GuildEmoji` | Server emoji |
-| `ApplicationEmoji` | Emoji owned by your bot |
-| `Integration` | Twitch, YouTube, app integrations |
+`GuildEmoji` مال سرور است و `ApplicationEmoji` مال بات (همه‌جا کار می‌کند). Integration اتصال سرویس‌هایی مثل Twitch است.
 
 ```js
 const sticker = await guild.stickers.create({ file: './cat.png', name: 'cool-cat', tags: '🐱' });
@@ -1134,13 +2415,9 @@ const appEmoji = await client.application.emojis.create({ attachment: './logo.pn
 const integrations = await guild.fetchIntegrations();
 ```
 
----
+# فصل ۳۵: Webhook
 
-## 17. Webhooks
-
-A webhook posts messages without a logged-in bot.
-
-### 17.1 `WebhookClient`
+آدرسی که با آن بدون بات پیام می‌فرستی. **آدرس وب‌هوک هم مثل توکن محرمانه است.**
 
 ```js
 import { WebhookClient } from 'discord.js';
@@ -1151,25 +2428,16 @@ const sent = await webhook.send({ content: 'Build succeeded ✅', username: 'CI 
 await webhook.editMessage(sent.id, { content: 'Build succeeded ✅ (edited)' });
 await webhook.deleteMessage(sent.id);
 ```
-
-### 17.2 Create from a bot
-
 ```js
 const hook = await channel.createWebhook({ name: 'Logger' });
 await hook.send('Ready.');
 ```
 
-### 17.3 `send()` options
+گزینه‌های `send`: `content`، `username`، `avatarURL`، `embeds`، `files`، `components`، `threadId`، `flags`.
 
-`content`, `username`, `avatarURL`, `tts`, `embeds`, `files`, `components`, `poll`, `allowedMentions`, `flags`, `threadId`, `threadName`, `appliedTags`, `withComponents`.
+# فصل ۳۶: Voice و صدا
 
----
-
-## 18. Voice — Connections, Audio & Stage Channels
-
-Voice lives in the separate `@discordjs/voice` package. You need the `GuildVoiceStates` intent, FFmpeg on your `PATH`, and the DAVE encryption package (`@snazzah/davey`).
-
-### 18.1 Connecting
+نیازها: پکیج `@discordjs/voice`، رمزنگاری DAVE، FFmpeg و intent `GuildVoiceStates`.
 
 ```js
 import { entersState, joinVoiceChannel, VoiceConnectionStatus } from '@discordjs/voice';
@@ -1184,16 +2452,7 @@ const connection = joinVoiceChannel({
 await entersState(connection, VoiceConnectionStatus.Ready, 20_000);
 ```
 
-### 18.2 Audio building blocks
-
-| Item | Purpose |
-|---|---|
-| `createAudioPlayer()` | Plays one stream |
-| `createAudioResource()` | Wraps a file or stream |
-| `StreamType` | Format of the input |
-| `connection.subscribe(player)` | Send audio to the channel |
-
-### 18.3 Playback
+`AudioPlayer` پخش می‌کند، `AudioResource` منبع صداست و `subscribe` آن‌ها را به کانال وصل می‌کند.
 
 ```js
 import { AudioPlayerStatus, createAudioPlayer, createAudioResource } from '@discordjs/voice';
@@ -1210,16 +2469,14 @@ player.on('error', console.error);
 // player.pause(), player.unpause(), player.stop()
 ```
 
-### 18.4 Streaming a URL
+پخش از آدرس (فقط صدایی که حق استفاده‌اش را داری):
 
 ```js
 const stream = createAudioResource('https://example.com/audio.mp3');
 player.play(stream);
 ```
 
-Only stream audio you have the right to use.
-
-### 18.5 Stage playback
+سخنران شدن در stage:
 
 ```js
 import { ChannelType } from 'discord.js';
@@ -1229,39 +2486,28 @@ if (channel.type === ChannelType.GuildStageVoice) {
 }
 ```
 
----
+# فصل ۳۷: مرجع کامل رویدادها
 
-# Part IV — Events & Scheduling
+ثبت با `client.on(Events.Name, handler)` یا `once`.
 
-## 19. The Complete Event Reference
+| دسته | رویدادها |
+|---|---|
+| چرخه‌ی عمر | `ClientReady`, `Invalidated`, `Error`, `Warn`, `Debug`, `CacheSweep`, `Raw` |
+| Shard | `ShardReady`, `ShardDisconnect`, `ShardReconnecting`, `ShardResume`, `ShardError` |
+| پیام | `MessageCreate`, `MessageUpdate`, `MessageDelete`, `MessageBulkDelete`, `TypingStart` |
+| واکنش و poll | `MessageReactionAdd`, `MessageReactionRemove`, `MessageReactionRemoveAll`, `MessageReactionRemoveEmoji`, `MessagePollVoteAdd`, `MessagePollVoteRemove` |
+| اعضا | `GuildMemberAdd`, `GuildMemberRemove`, `GuildMemberUpdate`, `GuildMemberAvailable`, `GuildMembersChunk`, `GuildBanAdd`, `GuildBanRemove`, `UserUpdate`, `PresenceUpdate` |
+| سرور | `GuildCreate`, `GuildDelete`, `GuildUpdate`, `GuildAvailable`, `GuildUnavailable`, `GuildAuditLogEntryCreate`, `GuildIntegrationsUpdate` |
+| کانال و نقش | `ChannelCreate`, `ChannelUpdate`, `ChannelDelete`, `ChannelPinsUpdate`, `WebhooksUpdate`, `GuildRoleCreate`, `GuildRoleUpdate`, `GuildRoleDelete`, `InviteCreate`, `InviteDelete` |
+| Thread | `ThreadCreate`, `ThreadUpdate`, `ThreadDelete`, `ThreadListSync`, `ThreadMemberUpdate`, `ThreadMembersUpdate` |
+| Voice و Stage | `VoiceStateUpdate`, `VoiceServerUpdate`, `VoiceChannelEffectSend`, `StageInstanceCreate`, `StageInstanceUpdate`, `StageInstanceDelete` |
+| رویداد سرور | `GuildScheduledEventCreate`, `GuildScheduledEventUpdate`, `GuildScheduledEventDelete`, `GuildScheduledEventUserAdd`, `GuildScheduledEventUserRemove` |
+| AutoMod | `AutoModerationRuleCreate`, `AutoModerationRuleUpdate`, `AutoModerationRuleDelete`, `AutoModerationActionExecution` |
+| Interaction | `InteractionCreate`, `ApplicationCommandPermissionsUpdate` |
+| ایموجی و صدا | `GuildEmojiCreate`, `GuildEmojiUpdate`, `GuildEmojiDelete`, `GuildStickerCreate`, `GuildStickerUpdate`, `GuildStickerDelete`, `GuildSoundboardSoundCreate`, `GuildSoundboardSoundUpdate`, `GuildSoundboardSoundDelete`, `GuildSoundboardSoundsUpdate`, `SoundboardSounds` |
+| درآمد | `EntitlementCreate`, `EntitlementUpdate`, `EntitlementDelete`, `SubscriptionCreate`, `SubscriptionUpdate`, `SubscriptionDelete` |
 
-Register with `client.on(Events.Name, handler)` or `client.once(...)`. Always use the `Events` enum: typos become visible errors in an editor.
-
-### 19.1 Lifecycle and shards
-
-`ClientReady`, `Invalidated`, `Error`, `Warn`, `Debug`, `CacheSweep`, `Raw`, `ShardReady`, `ShardDisconnect`, `ShardReconnecting`, `ShardResume`, `ShardError`
-
-### 19.2 Messages, reactions, polls, typing
-
-`MessageCreate`, `MessageUpdate`, `MessageDelete`, `MessageBulkDelete`, `MessageReactionAdd`, `MessageReactionRemove`, `MessageReactionRemoveAll`, `MessageReactionRemoveEmoji`, `MessagePollVoteAdd`, `MessagePollVoteRemove`, `TypingStart`
-
-### 19.3 Members and users
-
-`GuildMemberAdd`, `GuildMemberRemove`, `GuildMemberUpdate`, `GuildMemberAvailable`, `GuildMembersChunk`, `GuildBanAdd`, `GuildBanRemove`, `UserUpdate`, `PresenceUpdate`
-
-### 19.4 Guilds, channels, roles
-
-`GuildCreate`, `GuildDelete`, `GuildUpdate`, `GuildAvailable`, `GuildUnavailable`, `GuildAuditLogEntryCreate`, `GuildIntegrationsUpdate`, `ChannelCreate`, `ChannelUpdate`, `ChannelDelete`, `ChannelPinsUpdate`, `WebhooksUpdate`, `GuildRoleCreate`, `GuildRoleUpdate`, `GuildRoleDelete`, `InviteCreate`, `InviteDelete`
-
-### 19.5 Threads
-
-`ThreadCreate`, `ThreadUpdate`, `ThreadDelete`, `ThreadListSync`, `ThreadMemberUpdate`, `ThreadMembersUpdate`
-
-### 19.6 Voice
-
-`VoiceStateUpdate`, `VoiceServerUpdate`, `VoiceChannelEffectSend`
-
-There is no separate join or leave event:
+رویداد جدای ورود و خروج voice وجود ندارد؛ خودت تشخیص می‌دهی:
 
 ```js
 import { Events } from 'discord.js';
@@ -1273,37 +2519,9 @@ client.on(Events.VoiceStateUpdate, (before, after) => {
 });
 ```
 
-### 19.7 Stage instances
+# فصل ۳۸: Partialها در عمل و پکت خام
 
-`StageInstanceCreate`, `StageInstanceUpdate`, `StageInstanceDelete`
-
-### 19.8 Scheduled events
-
-`GuildScheduledEventCreate`, `GuildScheduledEventUpdate`, `GuildScheduledEventDelete`, `GuildScheduledEventUserAdd`, `GuildScheduledEventUserRemove`
-
-### 19.9 AutoMod
-
-`AutoModerationRuleCreate`, `AutoModerationRuleUpdate`, `AutoModerationRuleDelete`, `AutoModerationActionExecution`
-
-### 19.10 Interactions and permissions
-
-`InteractionCreate`, `ApplicationCommandPermissionsUpdate`
-
-### 19.11 Expressions and soundboard
-
-`GuildEmojiCreate`, `GuildEmojiUpdate`, `GuildEmojiDelete`, `GuildStickerCreate`, `GuildStickerUpdate`, `GuildStickerDelete`, `GuildSoundboardSoundCreate`, `GuildSoundboardSoundUpdate`, `GuildSoundboardSoundDelete`, `GuildSoundboardSoundsUpdate`, `SoundboardSounds`
-
-### 19.12 Monetisation
-
-`EntitlementCreate`, `EntitlementUpdate`, `EntitlementDelete`, `SubscriptionCreate`, `SubscriptionUpdate`, `SubscriptionDelete`
-
----
-
-## 20. Partials & Raw Gateway Events
-
-### 20.1 Handling partials
-
-With partials enabled (§2.2), an object may contain little more than an ID. **Check and fetch** before reading it.
+اول `partial` را بررسی و بعد `fetch` کن. پیام حذف‌شده قابل fetch نیست.
 
 ```js
 import { Events } from 'discord.js';
@@ -1319,19 +2537,7 @@ client.on(Events.MessageReactionAdd, async (reaction, user) => {
 });
 ```
 
-> A **deleted** message cannot be fetched. You only get its IDs.
-
-| Event on old data | Partials needed |
-|---|---|
-| Message delete/edit | `Message`, `Channel` |
-| Reactions | `Message`, `Channel`, `Reaction` |
-| Member leave | `GuildMember` |
-| Poll votes | `Poll`, `PollAnswer` |
-| DMs | `Channel` |
-
-### 20.2 The raw packet
-
-`Events.Raw` gives every gateway packet as plain data. Use it only when no normal event exists.
+`Events.Raw` داده‌ی خام Gateway است؛ فقط وقتی رویداد آماده‌ای نیست:
 
 ```js
 import { Events, GatewayDispatchEvents } from 'discord.js';
@@ -1341,32 +2547,9 @@ client.on(Events.Raw, (packet) => {
 });
 ```
 
----
+# فصل ۳۹: Status و Activity
 
-## 21. Presence, Status & Activity
-
-### 21.1 Status (`PresenceUpdateStatus`)
-
-| Status | Meaning |
-|---|---|
-| `Online` | Green |
-| `Idle` | Yellow moon |
-| `DoNotDisturb` | Red |
-| `Invisible` | Appears offline |
-| `Offline` | What others see |
-
-### 21.2 `ActivityType`
-
-| Type | Shows |
-|---|---|
-| `Playing` | Playing {name} |
-| `Streaming` | Streaming {name}, needs a Twitch or YouTube `url` |
-| `Listening` | Listening to {name} |
-| `Watching` | Watching {name} |
-| `Competing` | Competing in {name} |
-| `Custom` | The text in `state` |
-
-### 21.3 Setting presence
+وضعیت‌ها: `Online`، `Idle`، `DoNotDisturb`، `Invisible`. فعالیت‌ها: `Playing`، `Streaming`، `Listening`، `Watching`، `Competing`، `Custom`.
 
 ```js
 import { ActivityType, PresenceUpdateStatus } from 'discord.js';
@@ -1380,15 +2563,9 @@ client.user.setActivity('Live coding', { type: ActivityType.Streaming, url: 'htt
 client.user.setActivity({ name: 'custom', type: ActivityType.Custom, state: 'Type /help' });
 ```
 
-Set it after `ClientReady`, or pass `presence` in the `Client` options.
+# فصل ۴۰: کارهای پس‌زمینه
 
----
-
-## 22. Background Tasks
-
-discord.js has no task extension. Use timers.
-
-### 22.1 Basic loop
+حلقه‌ی ساده:
 
 ```js
 import { Events } from 'discord.js';
@@ -1401,9 +2578,7 @@ client.once(Events.ClientReady, async () => {
 });
 ```
 
-### 22.2 A safe reusable loop
-
-This version never overlaps runs and survives errors.
+حلقه‌ی امن که اجراها روی هم نمی‌افتند و با خطا متوقف نمی‌شود:
 
 ```js
 // utils/loop.js
@@ -1428,29 +2603,20 @@ export function startLoop(task, ms) {
 }
 ```
 
-### 22.3 Lifecycle
-
-Start loops inside `ClientReady`, keep the returned `stop` function and call it on shutdown.
-
-### 22.4 Daily schedules
+زمان‌بندی روزانه با cron. رشته‌ی `'0 9 * * *'` یعنی «دقیقه ۰، ساعت ۹، هر روز»:
 
 ```bash
 npm install node-cron
 ```
-
 ```js
 import cron from 'node-cron';
 
 cron.schedule('0 9 * * *', () => channel.send('Good morning!'), { timezone: 'UTC' });
 ```
 
----
+# فصل ۴۱: معماری Command و Event Handler
 
-# Part V — Production
-
-## 23. Command & Event Handlers (the "Cogs" of discord.js)
-
-Keep one command or event per file and load them automatically.
+هر دستور و رویداد در یک فایل؛ همان کار Cog در `discord.py`.
 
 ```js
 // src/commands/ping.js
@@ -1462,7 +2628,6 @@ export async function execute(interaction) {
   await interaction.reply(`🏓 ${interaction.client.ws.ping} ms`);
 }
 ```
-
 ```js
 // src/events/welcome.js
 import { Events } from 'discord.js';
@@ -1474,22 +2639,16 @@ export async function execute(member) {
 }
 ```
 
-The loader is in §28.
+# فصل ۴۲: مدیریت خطا
 
----
-
-## 24. Error Handling
-
-### 24.1 Error types
-
-| Error | Meaning |
+| خطا | معنی |
 |---|---|
-| `DiscordjsError`, `DiscordjsTypeError`, `DiscordjsRangeError` | Wrong use of the library (`error.code`) |
-| `DiscordAPIError` | Discord rejected the request (`code`, `status`) |
-| `HTTPError` | Server-side HTTP failure |
-| `RateLimitError` | Thrown only if you set `rejectOnRateLimit` |
+| `DiscordjsError` | استفاده‌ی غلط از کتابخانه |
+| `DiscordAPIError` | دیسکورد رد کرد (`code`، `status`) |
+| `HTTPError` | خطای سمت سرور |
+| `RateLimitError` | فقط با `rejectOnRateLimit` |
 
-Common API codes (`RESTJSONErrorCodes`): `UnknownMessage` (10008), `MissingAccess` (50001), `CannotSendMessagesToThisUser` (50007), `MissingPermissions` (50013), `InvalidFormBodyOrContentType` (50035).
+کدهای رایج: `10008` پیام نیست، `50001` دسترسی نیست، `50007` DM بسته، `50013` اجازه نیست، `50035` ورودی نامعتبر.
 
 ```js
 import { DiscordAPIError, RESTJSONErrorCodes } from 'discord.js';
@@ -1505,7 +2664,7 @@ try {
 }
 ```
 
-### 24.2 Global command error handler
+هندلر سراسری دستورها:
 
 ```js
 import { MessageFlags } from 'discord.js';
@@ -1522,7 +2681,7 @@ export async function runSafely(command, interaction) {
 }
 ```
 
-### 24.3 Process safety net
+تور ایمنی پردازه:
 
 ```js
 import { Events } from 'discord.js';
@@ -1531,15 +2690,9 @@ client.on(Events.Error, console.error);
 process.on('unhandledRejection', (error) => console.error('Unhandled rejection:', error));
 ```
 
----
+# فصل ۴۳: Rate Limit، Sharding و Logging
 
-## 25. Rate Limits, Sharding & Logging
-
-### 25.1 Rate limits
-
-- Discord limits requests **per route** and **globally**.
-- discord.js **queues and retries** automatically.
-- Avoid request loops over every member.
+دیسکورد تعداد درخواست را محدود می‌کند. discord.js خودش صف می‌بندد؛ تو حلقه‌ی درخواست روی همه‌ی اعضا نساز.
 
 ```js
 import { RESTEvents } from 'discord.js';
@@ -1547,9 +2700,7 @@ import { RESTEvents } from 'discord.js';
 client.rest.on(RESTEvents.RateLimited, (info) => console.warn('Rate limited:', info.route, info.retryAfter));
 ```
 
-### 25.2 Sharding
-
-Required from **2,500 guilds**.
+از ۲۵۰۰ سرور به بالا sharding اجباری است:
 
 ```js
 // shard.js
@@ -1559,15 +2710,12 @@ const manager = new ShardingManager('./src/index.js', { token: process.env.DISCO
 manager.on('shardCreate', (shard) => console.log(`Shard ${shard.id} started`));
 await manager.spawn();
 ```
-
 ```js
 const counts = await client.shard.fetchClientValues('guilds.cache.size');
 const total = counts.reduce((sum, n) => sum + n, 0);
 ```
 
-A lighter option is in-process sharding: `new Client({ shards: 'auto', intents })`.
-
-### 25.3 Logging
+ثبت لاگ:
 
 ```js
 import { Events } from 'discord.js';
@@ -1577,38 +2725,22 @@ client.on(Events.Warn, (text) => log('WARN', text));
 client.on(Events.Debug, (text) => log('DEBUG', text)); // very noisy
 ```
 
----
+# فصل ۴۴: امنیت و بهترین روش‌ها
 
-## 26. Best Practices & Security
-
-### 26.1 Never hard-code secrets
+توکن در `.env`:
 
 ```
 # .env
 DISCORD_TOKEN=your_token_here
 ```
 
-Add `.env` and `node_modules/` to `.gitignore`. If a token leaks, **reset it** immediately.
-
-### 26.2 Least-privilege intents
-
-Enable only what you use.
-
-### 26.3 Check permissions on destructive commands
-
-`setDefaultMemberPermissions()` is only a default that server admins can change. Check `interaction.memberPermissions` and `member.bannable` in code too.
-
-### 26.4 Defer early
-
-Call `deferReply()` before anything slow.
-
-### 26.5 Guard against DMs
+دستور فقط در سرور:
 
 ```js
 if (!interaction.inCachedGuild()) return;
 ```
 
-### 26.6 Limit mentions
+محدود کردن mention تا کسی با بات `@everyone` نزند:
 
 ```js
 const client = new Client({
@@ -1617,7 +2749,7 @@ const client = new Client({
 });
 ```
 
-### 26.7 Shut down cleanly
+خاموش شدن تمیز:
 
 ```js
 for (const signal of ['SIGINT', 'SIGTERM']) {
@@ -1628,47 +2760,41 @@ for (const signal of ['SIGINT', 'SIGTERM']) {
 }
 ```
 
-### 26.8 Pin versions and test safely
+همچنین: کمترین intent و permission، `deferReply` برای کار کند، بررسی اجازه در خود کد، `npm ci` در سرور و هرگز `eval` روی ورودی کاربر.
 
-Commit `package-lock.json`, deploy with `npm ci`, and test with a private server and a second bot token. Never `eval` user input.
+# فصل ۴۵: عیب‌یابی، ۲۵ خطای رایج
 
----
+| # | مشکل | راه حل |
+|---|---|---|
+| ۱ | `content` خالی است | `MessageContent` را روشن کن |
+| ۲ | `Used disallowed intents` | intent را در پورتال روشن کن |
+| ۳ | `ClientMissingIntents` | `intents` بده |
+| ۴ | `TokenInvalid` | `.env` و `--env-file` |
+| ۵ | دستور دیده نمی‌شود | `deploy.js` و Reload |
+| ۶ | `The application did not respond` | `deferReply()` |
+| ۷ | `Unknown interaction` | دیر جواب دادی یا دو نسخه‌ی بات روشن است |
+| ۸ | `InteractionAlreadyReplied` | `followUp()` |
+| ۹ | `Cannot use import statement` | `"type": "module"` |
+| ۱۰ | `is not defined` | `import` جا افتاده |
+| ۱۱ | `Cannot read properties of undefined` | `fetch()` کن |
+| ۱۲ | `Missing Access` | اجازه‌ی دیدن کانال |
+| ۱۳ | `Missing Permissions` | اجازه یا ترتیب نقش |
+| ۱۴ | `Invalid Form Body` | سقف‌ها و مسیر field خطا |
+| ۱۵ | رویداد عضو نمی‌آید | `GuildMembers` |
+| ۱۶ | واکنش پیام قدیمی نادیده است | Partials |
+| ۱۷ | دکمه از کار می‌افتد | در `InteractionCreate` هندل کن |
+| ۱۸ | هشدار `ephemeral` | `flags: MessageFlags.Ephemeral` |
+| ۱۹ | هشدار `ready` | `Events.ClientReady` |
+| ۲۰ | `bulkDelete` ناقص | پیام بالای ۱۴ روز |
+| ۲۱ | voice آماده نمی‌شود | Node جدید و `@snazzah/davey` |
+| ۲۲ | صدا ندارد | FFmpeg و `subscribe()` |
+| ۲۳ | پست forum خطا می‌دهد | `message` بده |
+| ۲۴ | رویداد AutoMod نمی‌آید | `AutoModerationExecution` |
+| ۲۵ | `ShardingRequired` | فصل ۴۳ |
 
-## 27. Troubleshooting — The 25 Most Common Errors
+# فصل ۴۶: پروژه‌ی کامل دوم، «Studio Bot»
 
-| # | Symptom | Cause | Fix |
-|---|---|---|---|
-| 1 | `message.content` is empty | No `MessageContent` | Enable it in code and portal |
-| 2 | `Used disallowed intents` | Portal toggle off | Enable the privileged intent |
-| 3 | `ClientMissingIntents` | No `intents` option | Pass `intents` |
-| 4 | `TokenInvalid` | Wrong or missing token | Check `.env` and `--env-file` |
-| 5 | Commands do not appear | Not registered | Run `deploy.js`, reload Discord |
-| 6 | "The application did not respond" | No answer within 3 s | `deferReply()` |
-| 7 | `Unknown interaction` (10062) | Too late, or two bot instances | Defer; stop the duplicate |
-| 8 | `InteractionAlreadyReplied` | Replied twice | `followUp()` or `editReply()` |
-| 9 | `Cannot use import statement` | CommonJS mode | `"type": "module"` |
-| 10 | `ReferenceError: ... is not defined` | Missing import | Import it |
-| 11 | `Cannot read properties of undefined` | Cache miss | `fetch()` the object |
-| 12 | `Missing Access` (50001) | Bot cannot see the channel | Fix channel permissions |
-| 13 | `Missing Permissions` (50013) | Permission or role order | Grant it; move bot role up |
-| 14 | `Invalid Form Body` | Limit or bad field | Read the error's field path |
-| 15 | Member events silent | No `GuildMembers` | Enable it |
-| 16 | Old reactions ignored | No partials | See §20 |
-| 17 | Buttons stop working | Collector ended | Handle in `InteractionCreate` |
-| 18 | `ephemeral` deprecation warning | Old option | `flags: MessageFlags.Ephemeral` |
-| 19 | `ready` deprecation warning | Old event name | `Events.ClientReady` |
-| 20 | `bulkDelete` skips messages | Older than 14 days | Delete one by one |
-| 21 | Voice never becomes ready | Old Node or missing DAVE package | Node 22.12+, `@snazzah/davey` |
-| 22 | No sound | FFmpeg missing or no `subscribe()` | Check both |
-| 23 | Forum post fails | No starter message | Pass `message` |
-| 24 | AutoMod events silent | Missing intent | `AutoModerationExecution` |
-| 25 | `ShardingRequired` | Over 2,500 guilds | See §25.2 |
-
----
-
-## 28. Complete Runnable Project — "Studio Bot"
-
-Slash commands, a button, a modal, an embed, event files, a background task and error handling.
+یک اسکلت تمیز و مستقل برای شروع پروژه‌های بعدی. **آن را در پوشه‌ی جدا بساز.**
 
 ```
 studio-bot/
@@ -1688,7 +2814,6 @@ studio-bot/
 ```
 
 ### `package.json`
-
 ```json
 {
   "name": "studio-bot",
@@ -1705,7 +2830,6 @@ studio-bot/
 ```
 
 ### `.env`
-
 ```
 DISCORD_TOKEN=your_token_here
 CLIENT_ID=123456789012345678
@@ -1713,7 +2837,6 @@ GUILD_ID=123456789012345678
 ```
 
 ### `src/load.js`
-
 ```js
 import { readdir } from 'node:fs/promises';
 
@@ -1725,7 +2848,6 @@ export async function loadModules(folder) {
 ```
 
 ### `src/index.js`
-
 ```js
 import { Client, Collection, Events, GatewayIntentBits } from 'discord.js';
 import { loadModules } from './load.js';
@@ -1748,7 +2870,6 @@ await client.login(process.env.DISCORD_TOKEN);
 ```
 
 ### `src/deploy.js`
-
 ```js
 import { REST, Routes } from 'discord.js';
 import { loadModules } from './load.js';
@@ -1761,7 +2882,6 @@ console.log(`Registered ${body.length} commands.`);
 ```
 
 ### `src/commands/ping.js`
-
 ```js
 import { SlashCommandBuilder } from 'discord.js';
 
@@ -1773,7 +2893,6 @@ export async function execute(interaction) {
 ```
 
 ### `src/commands/about.js`
-
 ```js
 import {
   ActionRowBuilder,
@@ -1798,7 +2917,6 @@ export async function execute(interaction) {
 ```
 
 ### `src/commands/feedback.js`
-
 ```js
 import {
   LabelBuilder,
@@ -1823,7 +2941,6 @@ export async function execute(interaction) {
 ```
 
 ### `src/events/ready.js`
-
 ```js
 import { ActivityType, Events } from 'discord.js';
 
@@ -1842,7 +2959,6 @@ export function execute(client) {
 ```
 
 ### `src/events/interaction.js`
-
 ```js
 import { Events, MessageFlags } from 'discord.js';
 
@@ -1869,35 +2985,25 @@ export async function execute(interaction) {
   }
 }
 ```
-
-**Run it:**
-
 ```bash
 npm install
 npm run deploy
 npm start
 ```
 
----
+# فصل ۴۷: چیت‌شیت
 
-## 29. Master Cheat Sheet
-
-### 🔑 Imports
-
+**Import و راه‌اندازی**
 ```js
 import { Client, Events, GatewayIntentBits, MessageFlags } from 'discord.js';
 ```
-
-### ⚙️ Bot setup
-
 ```js
 const client = new Client({ intents: [GatewayIntentBits.Guilds] });
 client.once(Events.ClientReady, (c) => console.log(c.user.tag));
 await client.login(process.env.DISCORD_TOKEN);
 ```
 
-### 📨 Send
-
+**ارسال**
 ```js
 await channel.send({ content: 'hi', embeds: [embed], components: [row], files: ['./a.png'] });
 await interaction.reply({ content: 'hi', flags: MessageFlags.Ephemeral });
@@ -1905,26 +3011,16 @@ await interaction.editReply('edited');
 await interaction.followUp('later');
 ```
 
-### 🎨 Embed
-
+**Embed، دکمه، منو، Modal**
 ```js
 const e = new EmbedBuilder().setTitle('T').setDescription('D').setColor('Blurple').setTimestamp();
 ```
-
-### 🔘 Button
-
 ```js
 new ButtonBuilder().setCustomId('ok').setLabel('OK').setStyle(ButtonStyle.Success);
 ```
-
-### 🗂️ Select
-
 ```js
 new StringSelectMenuBuilder().setCustomId('pick').addOptions({ label: 'A', value: 'a' });
 ```
-
-### 📝 Modal
-
 ```js
 new LabelBuilder().setLabel('X').setTextInputComponent(
   new TextInputBuilder().setCustomId('x').setStyle(TextInputStyle.Short),
@@ -1932,66 +3028,38 @@ new LabelBuilder().setLabel('X').setTextInputComponent(
 await interaction.showModal(modal);
 ```
 
-### 🕒 Timestamps
-
+**زمان، اجازه، وضعیت**
 ```js
 import { time, TimestampStyles } from 'discord.js';
 
 time(new Date(), TimestampStyles.RelativeTime); // "a few seconds ago"
 ```
-
-### 📋 Permissions
-
 ```js
 member.permissions.has(PermissionFlagsBits.Administrator);
 channel.permissionsFor(member).has(PermissionFlagsBits.ManageMessages);
 ```
-
-### 🎭 Status and activity
-
 ```js
 client.user.setPresence({ status: 'dnd', activities: [{ name: 'lofi', type: ActivityType.Listening }] });
 ```
 
-### 🧵 Thread and forum
-
+**Thread، حلقه، پاکسازی، خطا**
 ```js
 await channel.threads.create({ name: 'New' });
 await forum.threads.create({ name: 'Post', message: { content: 'Starter' } });
 ```
-
-### 🔁 Loop
-
 ```js
 setInterval(() => job().catch(console.error), 5 * 60 * 1000);
 ```
-
-### 🧹 Purge
-
 ```js
 await channel.bulkDelete(50, true);
 ```
-
-### 🛡️ Error handling
-
 ```js
 client.on(Events.Error, console.error);
 process.on('unhandledRejection', console.error);
 ```
 
----
+## منابع رسمی
 
-## 📚 Official Resources
-
-| Resource | URL |
-|---|---|
-| Documentation | https://discord.js.org/docs |
-| Official guide | https://discordjs.guide |
-| GitHub | https://github.com/discordjs/discord.js |
-| Discord Developer Docs | https://discord.com/developers/docs |
-
----
-
-## 📄 License
-
-MIT
+- https://discord.js.org/docs
+- https://discordjs.guide
+- https://discord.com/developers/docs
